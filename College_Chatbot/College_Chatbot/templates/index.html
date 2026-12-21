@@ -1,0 +1,1368 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GEC Hassan | College AI Assistant</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}?v=6">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<header class="navbar">
+
+    <a href="#home" class="brand">
+
+        <div class="brand-logo">GEC</div>
+
+        <div>
+            <h2>GOVERNMENT ENGINEERING COLLEGE HASSAN</h2>
+            <span>College Virtual Assistant</span>
+        </div>
+
+    </a>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#showcase-slider">Gallery</a>
+        <a href="#notifications" class="nav-notice-link">
+            Notices
+            {% if notifications %}
+                <span class="nav-badge">{{ notifications|length }}</span>
+            {% endif %}
+        </a>
+        <a href="#assistant">Chatbot</a>
+        <a href="#placements">Placements</a>
+        <a href="#hackathons">Hackathons</a>
+        <a href="#events">Events</a>
+        <a href="#admission">KCET</a>
+        <a href="#complaint">Complaints</a>
+        <a href="{{ url_for('login') }}" class="admin-link">Admin</a>
+    </nav>
+
+</header>
+
+{% if notifications %}
+<div class="notice-ticker" id="noticeTicker" role="region" aria-label="Latest college notices">
+    <div class="notice-ticker-inner">
+        <span class="notice-ticker-pill">
+            <span class="notice-pulse"></span>
+            NOTICE
+        </span>
+
+        <div class="notice-ticker-content" id="tickerContent">
+            {% for notice in notifications %}
+                <div class="ticker-slide{% if loop.first %} is-active{% endif %}"
+                     data-slide-index="{{ loop.index0 }}">
+                    <span class="ticker-category">{{ notice.category }}</span>
+                    <strong>{{ notice.title }}:</strong>
+                    <span>{{ notice.message }}</span>
+                </div>
+            {% endfor %}
+        </div>
+
+        <div class="notice-ticker-actions">
+            {% if notifications|length > 1 %}
+                <button type="button" class="ticker-nav-btn" id="prevTickerBtn" aria-label="Previous notice">‹</button>
+                <button type="button" class="ticker-nav-btn" id="nextTickerBtn" aria-label="Next notice">›</button>
+            {% endif %}
+            <a href="#notifications" class="ticker-all-link">View All ({{ notifications|length }})</a>
+            <button type="button" class="ticker-close-btn" id="dismissNoticeBar" aria-label="Dismiss notice bar">✕</button>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+
+<main>
+
+<!-- HERO SECTION -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <span class="eyebrow">
+            GOVERNMENT ENGINEERING COLLEGE HASSAN • "{{ college.motto|upper }}"
+        </span>
+
+        <h1>
+            Your College.
+            Your Information.
+            <span>One Smart Assistant.</span>
+        </h1>
+
+        <p>
+            Welcome to the Government Engineering College Hassan
+            Virtual Assistant. Get instant information about departments,
+            official notices, winner achievements, admissions, fees, faculty,
+            placements, and student services.
+        </p>
+
+        <a href="#assistant" class="primary-button">
+            Chat With Assistant
+        </a>
+
+        <a href="#notifications" class="secondary-button">
+            Notice Board
+        </a>
+
+    </div>
+
+
+    <div class="hero-visual">
+
+        <div class="visual-circle">
+
+            <div class="robot-icon">✦</div>
+
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+
+        </div>
+
+        <div class="floating-card">
+            <span class="online-dot"></span>
+            Virtual Assistant Online
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- QUICK COLLEGE INFORMATION -->
+
+<section class="overview-section">
+
+    <div class="overview-card">
+        <span>College Timing</span>
+        <strong>{{ college.timing }}</strong>
+    </div>
+
+    <div class="overview-card">
+        <span>Library Timing</span>
+        <strong>{{ college.library_timing }}</strong>
+    </div>
+
+    <div class="overview-card">
+        <span>Principal</span>
+        <strong>{{ college.principal }}</strong>
+    </div>
+
+    <div class="overview-card">
+        <span>Third Year Fees</span>
+        <strong>{{ college.fees }}</strong>
+    </div>
+
+</section>
+
+
+<!-- SLIDING IMAGES SHOWCASE -->
+
+{% if winners %}
+<section class="slider-section" id="showcase-slider">
+
+    <div class="section-heading">
+        <span class="eyebrow">CAMPUS &amp; ACHIEVEMENT HIGHLIGHTS</span>
+        <h2>Photo Showcase Slider</h2>
+        <p>
+            Swipe through GEC Hassan student achievers, hackathon awards,
+            and campus celebrations.
+        </p>
+    </div>
+
+    <div class="photo-slider" id="photoSlider" aria-roledescription="carousel" aria-label="College photo highlights">
+        <div class="slider-track" id="sliderTrack">
+            {% for slide in winners %}
+                <div class="slider-slide{% if loop.first %} is-active{% endif %}" data-carousel-slide="{{ loop.index0 }}">
+                    <img
+                        src="{{ url_for('static', filename='uploads/winners/' + slide.image_filename) }}"
+                        alt="{{ slide.title }} — {{ slide.winner_name }}"
+                    >
+                    <div class="slider-caption">
+                        <span class="slider-tag">{{ slide.category }} • {{ slide.event_name }}</span>
+                        <h3>{{ slide.title }}</h3>
+                        <p>{{ slide.winner_name }}{% if slide.description %} — {{ slide.description }}{% endif %}</p>
+                        <button
+                            type="button"
+                            class="slider-view-btn"
+                            data-winner-trigger
+                            data-image="{{ url_for('static', filename='uploads/winners/' + slide.image_filename) }}"
+                            data-title="{{ slide.title }}"
+                            data-winner-name="{{ slide.winner_name }}"
+                            data-event="{{ slide.event_name }}"
+                            data-category="{{ slide.category }}"
+                            data-date="{{ slide.achievement_date }}"
+                            data-description="{{ slide.description }}"
+                        >
+                            View Full Photo
+                        </button>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+
+        {% if winners|length > 1 %}
+            <button type="button" class="slider-arrow slider-arrow--prev" id="sliderPrev" aria-label="Previous slide">‹</button>
+            <button type="button" class="slider-arrow slider-arrow--next" id="sliderNext" aria-label="Next slide">›</button>
+
+            <div class="slider-dots" id="sliderDots" role="tablist" aria-label="Slide selector">
+                {% for slide in winners %}
+                    <button
+                        type="button"
+                        class="slider-dot{% if loop.first %} is-active{% endif %}"
+                        data-slider-dot="{{ loop.index0 }}"
+                        aria-label="Go to slide {{ loop.index }}"
+                    ></button>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </div>
+
+</section>
+{% endif %}
+
+
+<!-- CHATBOT SECTION -->
+
+<section class="assistant-section" id="assistant">
+
+    <div class="section-heading">
+
+        <span class="eyebrow">STUDENT SUPPORT</span>
+
+        <h2>College Virtual Assistant</h2>
+
+        <p>
+            Ask your questions about Government Engineering College Hassan,
+            latest notices, departments, or campus achievements.
+        </p>
+
+    </div>
+
+
+    <div class="chat-card">
+
+        <div class="chat-header">
+
+            <div class="bot-avatar">✦</div>
+
+            <div class="chat-header-info">
+
+                <h3>GEC Smart Assistant</h3>
+
+                <span>
+                    <i class="online-dot"></i>
+                    Online
+                </span>
+
+            </div>
+
+            <button type="button"
+                    id="newChatBtn"
+                    class="new-chat-btn">
+                New Chat
+            </button>
+
+        </div>
+
+
+        <div class="chat-suggestions" aria-label="Quick question suggestions">
+            <button type="button" class="suggestion-chip" data-prompt="What are the latest notices?">Latest Notices</button>
+            <button type="button" class="suggestion-chip" data-prompt="Give KCET branch suggestions">KCET Suggestions</button>
+            <button type="button" class="suggestion-chip" data-prompt="Tell me about college hackathons">Hackathons</button>
+            <button type="button" class="suggestion-chip" data-prompt="Tell me about college placements and companies">Placements</button>
+            <button type="button" class="suggestion-chip" data-prompt="How do complaint notifications work?">Complaint Status</button>
+            <button type="button" class="suggestion-chip" data-prompt="What departments are offered?">Departments</button>
+            <button type="button" class="suggestion-chip" data-prompt="What is the college vision and mission?">Vision &amp; Mission</button>
+        </div>
+
+
+        <div class="chat-messages" id="chatMessages">
+
+            <div class="message bot-message">
+
+                <div class="message-avatar">✦</div>
+
+                <div class="message-content">
+                    Hello! Welcome to Government Engineering College Hassan.
+
+                    I am your college virtual assistant.
+
+                    You can ask me about departments, vision &amp; mission,
+                    latest notices, winner achievements, timings, faculty,
+                    subjects, fees, admissions, placements, events, and exams.
+
+                    How can I help you today?
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <form class="chat-input-area" id="chatForm">
+
+            <input
+                type="text"
+                id="userInput"
+                placeholder="Type your college-related question..."
+                autocomplete="off"
+                maxlength="1000"
+                required
+            >
+
+            <button type="submit" id="sendBtn" aria-label="Send message">
+                ➤
+            </button>
+
+        </form>
+
+
+        <div class="chat-footer">
+            GEC Hassan College Information Assistant
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- NOTIFICATIONS / NOTICE BOARD SECTION -->
+
+<section class="notices-section" id="notifications">
+
+    <div class="section-heading">
+
+        <span class="eyebrow">OFFICIAL UPDATES</span>
+
+        <h2>College Notice Board</h2>
+
+        <p>
+            Active announcements, academic circulars, examination updates,
+            and event notifications published by the administration.
+        </p>
+
+    </div>
+
+    {% if notifications %}
+        <div class="notices-grid">
+            {% for notice in notifications %}
+                <article class="notice-card">
+                    <div class="notice-card-top">
+                        <span class="notice-badge notice-badge--{{ notice.category|lower }}">
+                            {{ notice.category }}
+                        </span>
+                        <time class="notice-date">{{ notice.created_at }}</time>
+                    </div>
+                    <h3>{{ notice.title }}</h3>
+                    <p>{{ notice.message }}</p>
+                </article>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-panel">
+            <h3>No active notifications right now</h3>
+            <p>
+                New college announcements and circulars published by the
+                administration will appear here.
+            </p>
+        </div>
+    {% endif %}
+
+</section>
+
+
+<!-- ABOUT SECTION -->
+
+<section class="about-section" id="about">
+
+    <div class="section-heading">
+
+        <span class="eyebrow">ABOUT OUR INSTITUTION</span>
+
+        <h2>{{ college.name }}</h2>
+
+        <p>
+            Established in {{ college.established }} under the Department of Technical Education,
+            Government of Karnataka, dedicated to accessible engineering education.
+        </p>
+
+    </div>
+
+
+    <div class="feature-grid">
+
+        <div class="feature-card">
+
+            <div class="feature-icon">🎓</div>
+
+            <h3>Established in {{ college.established }}</h3>
+
+            <p>
+                Government Engineering College Hassan was established
+                in {{ college.established }} under the Department of Technical Education,
+                Government of Karnataka.
+            </p>
+
+        </div>
+
+
+        <div class="feature-card">
+
+            <div class="feature-icon">🏛️</div>
+
+            <h3>VTU Affiliation</h3>
+
+            <p>
+                Affiliated with {{ college.affiliation }},
+                and approved by AICTE with merit-based KCET / KEA admissions.
+            </p>
+
+        </div>
+
+
+        <div class="feature-card">
+
+            <div class="feature-icon">📚</div>
+
+            <h3>Library Resources</h3>
+
+            <p>
+                Students can access engineering books, OPAC catalogue services,
+                and VTU Consortium e-resources through available library facilities.
+            </p>
+
+        </div>
+
+
+        <div class="feature-card">
+
+            <div class="feature-icon">💻</div>
+
+            <h3>Academic Facilities</h3>
+
+            <p>
+                Department laboratories, computing facilities, internet access,
+                and technical workshops support hands-on learning.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="vision-mission-panel">
+
+        <div class="vision-card">
+            <span class="eyebrow">MOTTO &amp; VISION</span>
+            <h3>"{{ college.motto }}"</h3>
+            <p>{{ college.vision }}</p>
+        </div>
+
+        <div class="mission-card">
+            <span class="eyebrow">INSTITUTIONAL MISSION</span>
+            <h3>Core Objectives</h3>
+            <ul>
+                {% for point in college.mission_points %}
+                    <li>{{ point }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+    </div>
+
+
+    <div class="college-info-panel">
+
+        <h3>College Information &amp; Highlights</h3>
+
+        <div class="college-info-grid">
+
+            <div>
+                <span>Principal</span>
+                <strong>{{ college.principal }}</strong>
+            </div>
+
+            <div>
+                <span>College Timing</span>
+                <strong>{{ college.timing }}</strong>
+            </div>
+
+            <div>
+                <span>Library Timing</span>
+                <strong>{{ college.library_timing }}</strong>
+            </div>
+
+            <div>
+                <span>Third Year Fees</span>
+                <strong>{{ college.fees }}</strong>
+            </div>
+
+            <div>
+                <span>AIML HOD</span>
+                <strong>{{ college.aiml_hod }}</strong>
+            </div>
+
+            <div>
+                <span>Student Welfare Officer</span>
+                <strong>{{ college.student_welfare }}</strong>
+            </div>
+
+            {% for item in campus_highlights %}
+                <div>
+                    <span>{{ item.label }}</span>
+                    <strong>{{ item.value }}</strong>
+                </div>
+            {% endfor %}
+
+        </div>
+
+        <a
+            href="{{ college.website }}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="primary-button"
+        >
+            Visit Official College Website
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- ACADEMICS & DEPARTMENTS SECTION -->
+
+<section class="academics-section" id="academics">
+
+    <div class="section-heading">
+
+        <span class="eyebrow">DEPARTMENTS &amp; ACADEMICS</span>
+
+        <h2>Departments, Faculty &amp; Subjects</h2>
+
+        <p>
+            Undergraduate engineering branches, foundational sciences,
+            AIML faculty members, and curriculum subjects.
+        </p>
+
+    </div>
+
+
+    <div class="departments-grid">
+        {% for dept in departments %}
+            <article class="department-card">
+                <div class="department-top">
+                    <span class="dept-code">{{ dept.code }}</span>
+                    <span class="dept-degree">{{ dept.degree }}</span>
+                </div>
+                <h3>{{ dept.name }}</h3>
+                <p>{{ dept.summary }}</p>
+            </article>
+        {% endfor %}
+    </div>
+
+
+    <div class="academic-grid">
+
+        <div class="academic-card">
+
+            <div class="academic-card-header">
+                <div class="feature-icon">👨‍🏫</div>
+                <h3>AIML Faculty</h3>
+            </div>
+
+            <ul>
+                {% for member in faculty %}
+                    <li>{{ member }}</li>
+                {% endfor %}
+            </ul>
+
+        </div>
+
+
+        <div class="academic-card">
+
+            <div class="academic-card-header">
+                <div class="feature-icon">📖</div>
+                <h3>Subjects</h3>
+            </div>
+
+            <ul>
+                {% for subject in subjects %}
+                    <li>{{ subject }}</li>
+                {% endfor %}
+            </ul>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- WINNERS & ACHIEVEMENTS PHOTO GALLERY -->
+
+<section class="winners-section" id="winners">
+
+    <div class="section-heading">
+
+        <span class="eyebrow">CAMPUS PRIDE &amp; RECOGNITION</span>
+
+        <h2>Winners &amp; Achievements</h2>
+
+        <p>
+            Celebrating student winners, hackathon teams, project expos,
+            and cultural &amp; sports achievements at GEC Hassan.
+        </p>
+
+    </div>
+
+    {% if winners %}
+        <div class="winners-grid">
+            {% for winner in winners %}
+                <article class="winner-card">
+                    <button
+                        type="button"
+                        class="winner-photo-btn"
+                        data-winner-trigger
+                        data-image="{{ url_for('static', filename='uploads/winners/' + winner.image_filename) }}"
+                        data-title="{{ winner.title }}"
+                        data-winner-name="{{ winner.winner_name }}"
+                        data-event="{{ winner.event_name }}"
+                        data-category="{{ winner.category }}"
+                        data-date="{{ winner.achievement_date }}"
+                        data-description="{{ winner.description }}"
+                    >
+                        <img
+                            src="{{ url_for('static', filename='uploads/winners/' + winner.image_filename) }}"
+                            alt="{{ winner.title }} — {{ winner.winner_name }}"
+                            loading="lazy"
+                        >
+                        <span class="winner-category-pill">{{ winner.category }}</span>
+                    </button>
+
+                    <div class="winner-card-body">
+                        <div class="winner-meta">
+                            <span class="winner-event">{{ winner.event_name }}</span>
+                            {% if winner.achievement_date %}
+                                <span class="winner-date">{{ winner.achievement_date }}</span>
+                            {% endif %}
+                        </div>
+
+                        <h3>{{ winner.title }}</h3>
+                        <p class="winner-person">🏆 {{ winner.winner_name }}</p>
+
+                        {% if winner.description %}
+                            <p class="winner-desc">{{ winner.description }}</p>
+                        {% endif %}
+                    </div>
+                </article>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-panel">
+            <h3>No winner photos published yet</h3>
+            <p>
+                Administrators can upload student and team winner photos
+                from the Admin Dashboard.
+            </p>
+        </div>
+    {% endif %}
+
+</section>
+
+
+<!-- HACKATHONS & INNOVATION SECTION -->
+
+<section class="hackathons-section" id="hackathons">
+
+    <div class="section-heading">
+        <span class="eyebrow">INNOVATION &amp; CODING SPRINTS</span>
+        <h2>Hackathons &amp; Technical Competitions</h2>
+        <p>
+            Hands-on prototyping, national coding sprints, and inter-collegiate
+            hackathon participation across GEC Hassan departments.
+        </p>
+    </div>
+
+    <div class="hackathon-spotlight">
+        <div>
+            <span class="notice-badge notice-badge--events">RECENT WIN • ₹35,000 PRIZE</span>
+            <h3>Avishkaar Tech Fest 2026 Hackathon — 1st Place</h3>
+            <p>
+                Students from Government Engineering College Hassan won First Place
+                with a ₹35,000 cash prize at Avishkaar Tech Fest 2026 (JNNCE),
+                showcasing strong teamwork, rapid prototyping, and problem-solving.
+            </p>
+        </div>
+        <a href="#winners" class="primary-button">View Winner Photos</a>
+    </div>
+
+    <div class="feature-grid">
+        {% for track in hackathon_tracks %}
+            <article class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>{{ track.title }}</h3>
+                <p>{{ track.detail }}</p>
+            </article>
+        {% endfor %}
+    </div>
+
+    <div class="hackathon-opportunities">
+        <h3>Key Hackathon &amp; Innovation Pathways</h3>
+        <ul>
+            {% for item in hackathon_opportunities %}
+                <li>{{ item }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+</section>
+
+
+<!-- FACILITIES SECTION -->
+
+<section class="facilities-section" id="facilities">
+
+    <div class="section-heading">
+
+        <span class="eyebrow">STUDENT FACILITIES</span>
+
+        <h2>Campus and Student Support</h2>
+
+        <p>
+            Important facilities and support services for students.
+        </p>
+
+    </div>
+
+
+    <div class="feature-grid">
+
+        <div class="feature-card">
+            <div class="feature-icon">📚</div>
+            <h3>Library</h3>
+            <p>
+                Engineering books, learning resources, OPAC catalogue,
+                and VTU Consortium e-resources.
+            </p>
+        </div>
+
+
+        <div class="feature-card">
+            <div class="feature-icon">🔬</div>
+            <h3>Laboratories</h3>
+            <p>
+                Department-based laboratories support practical
+                learning and academic project activities.
+            </p>
+        </div>
+
+
+        <div class="feature-card">
+            <div class="feature-icon">🎯</div>
+            <h3>Student Welfare</h3>
+            <p>
+                Student welfare support, government scholarship guidance,
+                and assistance through the designated college section.
+            </p>
+        </div>
+
+
+        <div class="feature-card">
+            <div class="feature-icon">💼</div>
+            <h3>Placement Support</h3>
+            <p>
+                Career preparation, interview guidance, and
+                placement-related training updates.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- PLACEMENTS SECTION -->
+
+<section class="placement-section" id="placements">
+
+    <div class="section-heading">
+
+        <span class="eyebrow">CAREER DEVELOPMENT</span>
+
+        <h2>Training &amp; Placement Cell</h2>
+
+        <p>
+            Coordinated by Placement Officer <strong>{{ placement_officer }}</strong>,
+            connecting GEC Hassan graduates with leading IT and core engineering recruiters.
+        </p>
+
+    </div>
+
+
+    <div class="placement-modules-grid">
+        {% for mod in placement_modules %}
+            <article class="placement-module-card">
+                <h3>{{ mod.title }}</h3>
+                <p>{{ mod.detail }}</p>
+            </article>
+        {% endfor %}
+    </div>
+
+
+    <div class="placement-grid">
+
+        {% for company in placement_companies %}
+            <div class="placement-card">
+                <div class="company-symbol">{{ company[0] }}</div>
+                <h3>{{ company }}</h3>
+                <p>Recruiter / Industry Partner</p>
+            </div>
+        {% endfor %}
+
+    </div>
+
+
+    <div class="interview-panel">
+
+        <h3>Interview Preparation &amp; T&amp;P Support</h3>
+
+        <div class="interview-list">
+
+            <span>Resume Preparation</span>
+            <span>Aptitude Practice</span>
+            <span>CoCubes Assessments</span>
+            <span>Communication Lab</span>
+            <span>Technical Interviews</span>
+            <span>Programming Skills</span>
+            <span>HR Interviews</span>
+            <span>Mock Interviews</span>
+
+        </div>
+
+        <p>
+            Placement participation varies by academic year. Contact Placement Officer
+            <strong>{{ placement_officer }}</strong> / Training &amp; Placement Cell
+            for active drive schedules, GTTC Hassan tie-ups, and internship updates.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- EVENTS SECTION -->
+
+<section class="events-section" id="events">
+
+    <div class="section-heading">
+
+        <span class="eyebrow">CAMPUS ACTIVITIES</span>
+
+        <h2>College Events &amp; Highlights</h2>
+
+        <p>
+            Click any event card below to view full details in a pop-up,
+            or reopen the featured event highlight.
+        </p>
+
+        <button type="button" class="secondary-button event-popup-trigger-btn" id="openFeaturedEventPopup">
+            Open Featured Event Pop-up
+        </button>
+
+    </div>
+
+
+    <div class="events-grid">
+
+        {% for ev in event_details %}
+            <button
+                type="button"
+                class="event-card event-card-btn"
+                data-event-trigger
+                data-event-title="{{ ev.title }}"
+                data-event-month="{{ ev.month }}"
+                data-event-category="{{ ev.category }}"
+                data-event-summary="{{ ev.summary }}"
+                data-event-highlights="{{ ev.highlights|join('||') }}"
+            >
+                <div class="event-month">{{ ev.short_month }}</div>
+                <div class="event-card-text">
+                    <span class="event-cat-label">{{ ev.category }}</span>
+                    <h3>{{ ev.title }}</h3>
+                    <p>{{ ev.month }} • Click for details</p>
+                </div>
+            </button>
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+<!-- ADMISSION & KCET SUGGESTION SECTION -->
+
+<section class="admission-section" id="admission">
+
+    <div class="section-heading">
+
+        <span class="eyebrow">ADMISSION &amp; KCET COUNSELLING</span>
+
+        <h2>KCET Suggestions &amp; Admission Info</h2>
+
+        <p>
+            Explore GEC Hassan B.E. branch options by approximate historical KCET
+            rank trends and review the KEA document verification checklist.
+        </p>
+
+    </div>
+
+
+    <div class="admission-layout">
+
+        <div class="kcet-card">
+            <h3>Interactive KCET Branch Suggestion</h3>
+            <p class="kcet-subtitle">
+                Enter your approximate KCET rank and interest area to see suggested GEC Hassan branches.
+            </p>
+
+            <form id="kcetSuggestForm" class="kcet-form">
+                <div class="kcet-form-row">
+                    <div class="form-group">
+                        <label for="kcetRank">KCET Rank (Optional)</label>
+                        <input
+                            type="number"
+                            id="kcetRank"
+                            name="rank"
+                            min="1"
+                            max="500000"
+                            placeholder="e.g., 65000"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="kcetInterest">Interest Area</label>
+                        <select id="kcetInterest" name="interest">
+                            <option value="all">All Engineering Branches</option>
+                            <option value="ai">AI &amp; Machine Learning (AIML)</option>
+                            <option value="software">Software &amp; Computing (CSE)</option>
+                            <option value="electronics">Electronics &amp; IoT (ECE)</option>
+                            <option value="mechanical">Mechanical &amp; Design (ME)</option>
+                            <option value="civil">Civil &amp; Infrastructure (CE)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="kcetCategory">Seat Category</label>
+                        <select id="kcetCategory" name="category">
+                            <option value="gm">General Merit (GM)</option>
+                            <option value="reserved">Reserved Category (2A/2B/3A/3B/SC/ST)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" class="primary-button">
+                    Get KCET Branch Suggestions
+                </button>
+            </form>
+
+            <div class="kcet-results" id="kcetResults">
+                {% for branch in kcet_branches %}
+                    <div class="kcet-branch-item">
+                        <div class="kcet-branch-head">
+                            <span class="dept-code">{{ branch.code }}</span>
+                            <span class="kcet-rank-pill">{{ branch.rank_range_label }}</span>
+                        </div>
+                        <h4>{{ branch.name }}</h4>
+                        <p>{{ branch.career_focus }}</p>
+                    </div>
+                {% endfor %}
+            </div>
+
+            <div class="kcet-steps-box">
+                <h4>KEA / KCET Counselling Tips</h4>
+                <ul>
+                    {% for step in kcet_steps %}
+                        <li>{{ step }}</li>
+                    {% endfor %}
+                </ul>
+                <p class="document-note">
+                    Historical General Merit (GM) rank ranges are approximate references only.
+                    Verify official current-year cutoffs on KEA (cetonline.karnataka.gov.in).
+                </p>
+            </div>
+        </div>
+
+
+        <div class="document-card">
+
+            <h3>Required Documents Checklist</h3>
+
+            <ul class="document-list">
+
+                {% for doc in admission_documents %}
+                    <li>{{ doc }}</li>
+                {% endfor %}
+
+            </ul>
+
+            <p class="document-note">
+                This is an informational checklist. Confirm the
+                current year's official admission requirements
+                with KEA and the college admission office.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- COMPLAINT SECTION -->
+
+<section class="complaint-section" id="complaint">
+
+    <div class="complaint-intro">
+
+        <span class="eyebrow">STUDENT FEEDBACK &amp; NOTIFICATIONS</span>
+
+        <h2>Submit &amp; Track Complaints</h2>
+
+        <p>
+            Submit your complaint to receive a Tracking ID, and track live status
+            notifications when the administration reviews or updates your concern.
+        </p>
+
+    </div>
+
+
+    <div class="complaint-grid">
+
+        <div class="complaint-card">
+
+            <h3>Submit a Complaint</h3>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+
+                {% if messages %}
+
+                    {% for category, message in messages %}
+
+                        <div class="alert {{ category }}">
+                            {{ message }}
+                        </div>
+
+                    {% endfor %}
+
+                {% endif %}
+
+            {% endwith %}
+
+
+            <form
+                action="{{ url_for('submit_complaint') }}"
+                method="POST"
+            >
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                <div class="form-group">
+
+                    <label for="name">Student Name</label>
+
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        placeholder="Enter your full name"
+                        maxlength="100"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="email">Email Address</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email"
+                        maxlength="150"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="category">Complaint Category</label>
+
+                    <select id="category" name="category" required>
+
+                        <option value="">Select category</option>
+                        <option value="Academic">Academic</option>
+                        <option value="Examination">Examination</option>
+                        <option value="Hostel">Hostel</option>
+                        <option value="Library">Library</option>
+                        <option value="Transport">Transport</option>
+                        <option value="Infrastructure">Infrastructure</option>
+                        <option value="Faculty">Faculty</option>
+                        <option value="Other">Other</option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="message">Complaint Details</label>
+
+                    <textarea
+                        id="message"
+                        name="message"
+                        rows="5"
+                        maxlength="3000"
+                        placeholder="Describe your complaint..."
+                        required
+                    ></textarea>
+
+                </div>
+
+
+                <button type="submit" class="primary-button full-button">
+                    Submit Complaint
+                </button>
+
+            </form>
+
+        </div>
+
+
+        <div class="complaint-card complaint-tracker-card">
+
+            <h3>Complaint Notification &amp; Status Tracker</h3>
+            <p class="kcet-subtitle">
+                Check confirmation alerts, admin remarks, and status updates using your Tracking ID or email.
+            </p>
+
+            <form id="complaintTrackerForm" class="tracker-form">
+                <div class="form-group">
+                    <label for="trackCodeInput">Tracking ID (optional if email entered)</label>
+                    <input
+                        type="text"
+                        id="trackCodeInput"
+                        name="tracking_code"
+                        placeholder="e.g., GEC-2026-0001"
+                        maxlength="30"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="trackEmailInput">Registered Email (optional if Tracking ID entered)</label>
+                    <input
+                        type="email"
+                        id="trackEmailInput"
+                        name="email"
+                        placeholder="Enter email used on complaint"
+                        maxlength="150"
+                    >
+                </div>
+
+                <button type="submit" class="secondary-button full-button tracker-btn">
+                    Check Complaint Notifications
+                </button>
+            </form>
+
+            <div id="complaintTrackerResults" class="tracker-results">
+                <p class="document-note">
+                    Status change notifications are generated automatically when a complaint is submitted or updated by the Admin.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CONTACT SECTION -->
+
+<section class="contact-section" id="contact">
+
+    <div class="section-heading">
+
+        <span class="eyebrow">GET IN TOUCH</span>
+
+        <h2>College Contact Information</h2>
+
+        <p>
+            Contact the college office for official enquiries
+            and further information.
+        </p>
+
+    </div>
+
+
+    <div class="contact-card contact-card--four">
+
+        <div class="contact-item">
+            <span>📍</span>
+            <div>
+                <h3>Address</h3>
+                <p>{{ college.address }}</p>
+            </div>
+        </div>
+
+
+        <div class="contact-item">
+            <span>☎</span>
+            <div>
+                <h3>College Office</h3>
+                <p>Phone: {{ college.phone }}</p>
+                <p>Fax: {{ college.fax }}</p>
+            </div>
+        </div>
+
+
+        <div class="contact-item">
+            <span>✉</span>
+            <div>
+                <h3>Official Email</h3>
+                <p>{{ college.email }}</p>
+                <p>{{ college.alt_email }}</p>
+            </div>
+        </div>
+
+
+        <div class="contact-item">
+            <span>🌐</span>
+            <div>
+                <h3>Official Website</h3>
+                <a
+                    href="{{ college.website }}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Visit College Website
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+
+<!-- WINNER PHOTO LIGHTBOX MODAL -->
+
+<div class="winner-modal" id="winnerModal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalWinnerTitle">
+    <div class="winner-modal-backdrop" id="winnerModalBackdrop"></div>
+    <div class="winner-modal-dialog">
+        <button type="button" class="winner-modal-close" id="winnerModalClose" aria-label="Close photo preview">✕</button>
+        <img src="" alt="" id="modalWinnerImg">
+        <div class="winner-modal-info">
+            <div class="winner-meta">
+                <span class="notice-badge" id="modalWinnerCategory"></span>
+                <span class="winner-date" id="modalWinnerDate"></span>
+            </div>
+            <h3 id="modalWinnerTitle"></h3>
+            <p class="winner-person" id="modalWinnerPerson"></p>
+            <p class="winner-event" id="modalWinnerEvent"></p>
+            <p class="winner-desc" id="modalWinnerDesc"></p>
+        </div>
+    </div>
+</div>
+
+
+<!-- EVENT DETAILS POP-UP MODAL -->
+
+<div class="winner-modal" id="eventModal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalEventTitle">
+    <div class="winner-modal-backdrop" id="eventModalBackdrop"></div>
+    <div class="winner-modal-dialog event-modal-dialog">
+        <button type="button" class="winner-modal-close" id="eventModalClose" aria-label="Close event pop-up">✕</button>
+        <div class="winner-modal-info">
+            <div class="winner-meta">
+                <span class="notice-badge notice-badge--events" id="modalEventCategory"></span>
+                <span class="winner-date" id="modalEventMonth"></span>
+            </div>
+            <h3 id="modalEventTitle"></h3>
+            <p class="winner-desc" id="modalEventSummary"></p>
+            <ul class="event-popup-highlights" id="modalEventHighlights"></ul>
+            <div class="event-popup-actions">
+                <a href="#notifications" class="primary-button" id="eventModalNoticeLink">Check Notice Board</a>
+                <a href="#hackathons" class="secondary-button" id="eventModalHackathonLink">Explore Hackathons</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- FEATURED EVENT POP-UP NOTIFICATION -->
+
+{% if featured_event_notice %}
+<div class="winner-modal" id="featuredEventPopup" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="featuredEventPopupTitle">
+    <div class="winner-modal-backdrop" id="featuredEventBackdrop"></div>
+    <div class="winner-modal-dialog event-modal-dialog featured-event-dialog">
+        <button type="button" class="winner-modal-close" id="featuredEventClose" aria-label="Close featured event pop-up">✕</button>
+        <div class="featured-popup-banner">
+            <span class="notice-ticker-pill">EVENT POP-UP • {{ featured_event_notice.category|upper }}</span>
+            <h3 id="featuredEventPopupTitle">{{ featured_event_notice.title }}</h3>
+        </div>
+        <div class="winner-modal-info">
+            <p class="winner-desc">{{ featured_event_notice.message }}</p>
+            <div class="event-popup-actions">
+                <a href="#events" class="primary-button" id="featuredPopupEventsBtn">Explore College Events</a>
+                <a href="#winners" class="secondary-button" id="featuredPopupWinnersBtn">View Winners</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+    <div class="footer-brand">GEC HASSAN</div>
+
+    <p>{{ college.name }} • "{{ college.motto }}"</p>
+
+    <p>College Virtual Assistant | Student Support Portal</p>
+
+    <p>Hassan, Karnataka, India</p>
+
+    <div class="footer-bottom">
+        © 2026 Government Engineering College Hassan.
+        Student information assistant project.
+    </div>
+
+</footer>
+
+
+<script
+    src="{{ url_for('static', filename='script.js') }}?v=6"
+    defer
+></script>
+
+</body>
+</html>

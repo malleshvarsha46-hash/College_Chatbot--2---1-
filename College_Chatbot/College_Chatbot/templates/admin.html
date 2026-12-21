@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | GEC Hassan</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}?v=6">
+
+</head>
+
+<body class="dashboard-page">
+
+
+    <!-- DASHBOARD HEADER -->
+
+    <header class="dashboard-header">
+
+        <div>
+            <h2>GEC Hassan | Admin</h2>
+            <p>College Portal Management: Complaints, Notices &amp; Winner Photos</p>
+        </div>
+
+        <div class="dashboard-header-actions">
+            <nav class="dashboard-nav">
+                <a href="#complaints-panel">Complaints</a>
+                <a href="#notifications-panel">Notices</a>
+                <a href="#winners-panel">Winner Photos</a>
+                <a href="{{ url_for('home') }}" target="_blank" rel="noopener noreferrer">View Site</a>
+            </nav>
+
+            <a href="{{ url_for('logout') }}" class="logout-button">
+                Logout
+            </a>
+        </div>
+
+    </header>
+
+
+    <main class="dashboard-container">
+
+
+        <!-- DASHBOARD TITLE -->
+
+        <div class="dashboard-title">
+
+            <h1>Dashboard</h1>
+
+            <p>
+                Review student complaints, publish college announcements,
+                and upload winner photos.
+            </p>
+
+        </div>
+
+
+        <!-- FLASH MESSAGES -->
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+
+            {% if messages %}
+
+                {% for category, message in messages %}
+
+                    <div class="alert {{ category }}">
+                        {{ message }}
+                    </div>
+
+                {% endfor %}
+
+            {% endif %}
+
+        {% endwith %}
+
+
+        <!-- STATISTICS -->
+
+        <div class="stats-grid stats-grid--six">
+
+            <div class="stat-card">
+                <span>Total Complaints</span>
+                <h2>{{ total }}</h2>
+            </div>
+
+            <div class="stat-card">
+                <span>Pending</span>
+                <h2>{{ pending }}</h2>
+            </div>
+
+            <div class="stat-card">
+                <span>In Progress</span>
+                <h2>{{ progress }}</h2>
+            </div>
+
+            <div class="stat-card">
+                <span>Resolved</span>
+                <h2>{{ resolved }}</h2>
+            </div>
+
+            <div class="stat-card">
+                <span>Active Notices</span>
+                <h2>{{ active_notices }}</h2>
+            </div>
+
+            <div class="stat-card">
+                <span>Winner Photos</span>
+                <h2>{{ winners_count }}</h2>
+            </div>
+
+        </div>
+
+
+        <!-- COMPLAINT TABLE -->
+
+        <section class="complaints-table-card dashboard-panel" id="complaints-panel">
+
+            <div class="panel-header-row">
+                <div>
+                    <h2>Student Complaints &amp; Notifications</h2>
+                    <p class="panel-subtitle">Updating complaint status records a student notification automatically.</p>
+                </div>
+
+                {% if unread_complaint_alerts > 0 or pending > 0 %}
+                    <div class="admin-alert-pill-group">
+                        <span class="notice-badge notice-badge--urgent">
+                            {{ pending }} Pending • {{ unread_complaint_alerts }} Unread Alert{{ 's' if unread_complaint_alerts != 1 else '' }}
+                        </span>
+                        {% if unread_complaint_alerts > 0 %}
+                            <form method="POST" action="{{ url_for('mark_complaint_notifications_read') }}">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                <button type="submit" class="btn-secondary-sm">Mark Alerts Read</button>
+                            </form>
+                        {% endif %}
+                    </div>
+                {% endif %}
+            </div>
+
+
+            {% if complaints %}
+
+                <div class="table-scroll">
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Tracking ID</th>
+                            <th>Student</th>
+                            <th>Email</th>
+                            <th>Category</th>
+                            <th>Complaint</th>
+                            <th>Date</th>
+                            <th>Status &amp; Remark</th>
+                            <th>Action</th>
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        {% for complaint in complaints %}
+
+                            <tr>
+
+                                <td>
+                                    <strong>{{ complaint.tracking_code or ('GEC-2026-%04d'|format(complaint.id)) }}</strong>
+                                </td>
+
+                                <td>{{ complaint.name }}</td>
+
+                                <td>{{ complaint.email }}</td>
+
+                                <td>{{ complaint.category }}</td>
+
+                                <td>{{ complaint.message }}</td>
+
+                                <td>{{ complaint.created_at }}</td>
+
+                                <td>
+                                    <span class="status-pill {% if complaint.status == 'Resolved' %}status-pill--active{% else %}status-pill--hidden{% endif %}">
+                                        {{ complaint.status }}
+                                    </span>
+                                    {% if complaint.admin_note %}
+                                        <p class="table-subtext">Note: {{ complaint.admin_note }}</p>
+                                    {% endif %}
+                                </td>
+
+                                <td>
+
+                                    <form
+                                        class="status-form status-form--stacked"
+                                        method="POST"
+                                        action="{{ url_for(
+                                            'update_status',
+                                            complaint_id=complaint.id
+                                        ) }}"
+                                    >
+                                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                                        <div class="status-form-top">
+                                            <select name="status" required>
+
+                                                <option
+                                                    value="Pending"
+                                                    {% if complaint.status == 'Pending' %}
+                                                        selected
+                                                    {% endif %}
+                                                >
+                                                    Pending
+                                                </option>
+
+
+                                                <option
+                                                    value="In Progress"
+                                                    {% if complaint.status == 'In Progress' %}
+                                                        selected
+                                                    {% endif %}
+                                                >
+                                                    In Progress
+                                                </option>
+
+
+                                                <option
+                                                    value="Resolved"
+                                                    {% if complaint.status == 'Resolved' %}
+                                                        selected
+                                                    {% endif %}
+                                                >
+                                                    Resolved
+                                                </option>
+
+                                            </select>
+
+                                            <button type="submit">
+                                                Update
+                                            </button>
+                                        </div>
+
+                                        <input
+                                            type="text"
+                                            name="admin_note"
+                                            class="admin-note-input"
+                                            placeholder="Optional student note..."
+                                            maxlength="500"
+                                            value="{{ complaint.admin_note or '' }}"
+                                        >
+
+                                    </form>
+
+                                </td>
+
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+                </div>
+
+            {% else %}
+
+                <div class="empty-state">
+
+                    <h3>No complaints found</h3>
+
+                    <p>
+                        Student complaints will appear here.
+                    </p>
+
+                </div>
+
+            {% endif %}
+
+            {% if complaint_notifications %}
+                <div class="complaint-notif-log">
+                    <h3>Recent Complaint Notifications</h3>
+                    <div class="table-scroll">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Tracking ID</th>
+                                    <th>Recipient</th>
+                                    <th>Status</th>
+                                    <th>Notification Message</th>
+                                    <th>Time</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for log in complaint_notifications %}
+                                    <tr>
+                                        <td><strong>{{ log.tracking_code }}</strong></td>
+                                        <td>{{ log.recipient_email }}</td>
+                                        <td>{{ log.status }}</td>
+                                        <td>{{ log.message }}</td>
+                                        <td>{{ log.created_at }}</td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            {% endif %}
+
+        </section>
+
+
+        <!-- NOTIFICATIONS MANAGEMENT -->
+
+        <section class="dashboard-panel" id="notifications-panel">
+
+            <div class="panel-header">
+                <div>
+                    <h2>College Notice Board</h2>
+                    <p>Publish announcements shown in the homepage notice ticker, Notice Board, and chatbot.</p>
+                </div>
+            </div>
+
+            <form
+                class="admin-inline-form"
+                method="POST"
+                action="{{ url_for('add_notification') }}"
+            >
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                <div class="admin-form-grid">
+                    <div class="form-group">
+                        <label for="noticeTitle">Notice Title</label>
+                        <input
+                            type="text"
+                            id="noticeTitle"
+                            name="title"
+                            placeholder="e.g., Semester Exam Timetable Released"
+                            maxlength="150"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="noticeCategory">Category</label>
+                        <select id="noticeCategory" name="category" required>
+                            {% for cat in notification_categories %}
+                                <option value="{{ cat }}">{{ cat }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="noticeMessage">Announcement Details</label>
+                    <textarea
+                        id="noticeMessage"
+                        name="message"
+                        rows="3"
+                        maxlength="1500"
+                        placeholder="Enter notice details for students..."
+                        required
+                    ></textarea>
+                </div>
+
+                <button type="submit" class="primary-button">
+                    Publish Notification
+                </button>
+            </form>
+
+            {% if notifications %}
+                <div class="table-scroll">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Category</th>
+                                <th>Title &amp; Message</th>
+                                <th>Status</th>
+                                <th>Created</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for notice in notifications %}
+                                <tr>
+                                    <td>#{{ notice.id }}</td>
+                                    <td>
+                                        <span class="notice-badge notice-badge--{{ notice.category|lower }}">
+                                            {{ notice.category }}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <strong>{{ notice.title }}</strong>
+                                        <p class="table-subtext">{{ notice.message }}</p>
+                                    </td>
+                                    <td>
+                                        {% if notice.is_active %}
+                                            <span class="status-pill status-pill--active">Active</span>
+                                        {% else %}
+                                            <span class="status-pill status-pill--hidden">Hidden</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>{{ notice.created_at }}</td>
+                                    <td>
+                                        <div class="action-btn-group">
+                                            <form
+                                                method="POST"
+                                                action="{{ url_for('toggle_notification', notification_id=notice.id) }}"
+                                            >
+                                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                                <button type="submit" class="btn-secondary-sm">
+                                                    {% if notice.is_active %}Hide{% else %}Publish{% endif %}
+                                                </button>
+                                            </form>
+
+                                            <form
+                                                class="confirm-action-form"
+                                                data-confirm="Delete this notification permanently?"
+                                                method="POST"
+                                                action="{{ url_for('delete_notification', notification_id=notice.id) }}"
+                                            >
+                                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                                <button type="submit" class="btn-danger-sm">
+                                                    Delete
+                                                </button>
+                                            </form>
+                                        </div>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <div class="empty-state">
+                    <h3>No notifications yet</h3>
+                    <p>Publish your first college notice using the form above.</p>
+                </div>
+            {% endif %}
+
+        </section>
+
+
+        <!-- WINNERS PHOTOS MANAGEMENT -->
+
+        <section class="dashboard-panel" id="winners-panel">
+
+            <div class="panel-header">
+                <div>
+                    <h2>Winners &amp; Achievements Photos</h2>
+                    <p>Upload student and team winner photos (PNG, JPG, WEBP, GIF — max 5 MB) for the homepage gallery.</p>
+                </div>
+            </div>
+
+            <form
+                id="winnerUploadForm"
+                class="admin-inline-form"
+                method="POST"
+                action="{{ url_for('add_winner') }}"
+                enctype="multipart/form-data"
+            >
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                <div class="admin-form-grid">
+                    <div class="form-group">
+                        <label for="winnerTitle">Achievement Title</label>
+                        <input
+                            type="text"
+                            id="winnerTitle"
+                            name="title"
+                            placeholder="e.g., 1st Place — National Hackathon"
+                            maxlength="150"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="winnerName">Winner / Team Name</label>
+                        <input
+                            type="text"
+                            id="winnerName"
+                            name="winner_name"
+                            placeholder="e.g., Ananya &amp; Team (AIML)"
+                            maxlength="150"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="eventName">Event / Competition Name</label>
+                        <input
+                            type="text"
+                            id="eventName"
+                            name="event_name"
+                            placeholder="e.g., VTU Tech Fest"
+                            maxlength="150"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="winnerCategory">Category</label>
+                        <select id="winnerCategory" name="category" required>
+                            {% for cat in winner_categories %}
+                                <option value="{{ cat }}">{{ cat }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="achievementDate">Date / Year (optional)</label>
+                        <input
+                            type="text"
+                            id="achievementDate"
+                            name="achievement_date"
+                            placeholder="e.g., December 2026"
+                            maxlength="40"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="winnerPhoto">Winner Photo</label>
+                        <input
+                            type="file"
+                            id="winnerPhoto"
+                            name="photo"
+                            accept=".png,.jpg,.jpeg,.webp,.gif"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="winnerDescription">Short Description (optional)</label>
+                    <textarea
+                        id="winnerDescription"
+                        name="description"
+                        rows="2"
+                        maxlength="1000"
+                        placeholder="Brief highlight of the achievement..."
+                    ></textarea>
+                </div>
+
+                <button type="submit" class="primary-button">
+                    Upload Winner Photo
+                </button>
+            </form>
+
+            {% if winners %}
+                <div class="admin-winners-grid">
+                    {% for winner in winners %}
+                        <article class="admin-winner-item">
+                            <img
+                                src="{{ url_for('static', filename='uploads/winners/' + winner.image_filename) }}"
+                                alt="{{ winner.title }}"
+                            >
+                            <div class="admin-winner-body">
+                                <span class="notice-badge">{{ winner.category }}</span>
+                                <h3>{{ winner.title }}</h3>
+                                <p><strong>{{ winner.winner_name }}</strong></p>
+                                <p class="table-subtext">
+                                    {{ winner.event_name }}
+                                    {% if winner.achievement_date %}• {{ winner.achievement_date }}{% endif %}
+                                </p>
+                                {% if winner.description %}
+                                    <p class="table-subtext">{{ winner.description }}</p>
+                                {% endif %}
+                                <form
+                                    class="confirm-action-form"
+                                    data-confirm="Delete this winner photo from the gallery?"
+                                    method="POST"
+                                    action="{{ url_for('delete_winner', winner_id=winner.id) }}"
+                                >
+                                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                    <button type="submit" class="btn-danger-sm">
+                                        Delete Photo
+                                    </button>
+                                </form>
+                            </div>
+                        </article>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="empty-state">
+                    <h3>No winner photos uploaded</h3>
+                    <p>Upload your first winner photo using the form above.</p>
+                </div>
+            {% endif %}
+
+        </section>
+
+    </main>
+
+
+    <script
+        src="{{ url_for('static', filename='admin.js') }}?v=2"
+        defer
+    ></script>
+
+</body>
+
+</html>
