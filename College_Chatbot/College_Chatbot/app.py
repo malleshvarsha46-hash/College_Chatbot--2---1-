@@ -314,6 +314,189 @@ KCET_COUNSELLING_STEPS = [
     "Check SNQ (Supernumerary Quota) and Government of Karnataka scholarship/fee reimbursement eligibility during reporting.",
 ]
 
+KCET_PREDICTOR_CATEGORIES = [
+    {"value": "GM", "label": "GM (General Merit)"},
+    {"value": "1G", "label": "1G (Category 1 General)"},
+    {"value": "2A", "label": "2A (Category 2A General)"},
+    {"value": "2B", "label": "2B (Category 2B General)"},
+    {"value": "3A", "label": "3A (Category 3A General)"},
+    {"value": "3B", "label": "3B (Category 3B General)"},
+    {"value": "SC", "label": "SC (Scheduled Caste General)"},
+    {"value": "ST", "label": "ST (Scheduled Tribe General)"},
+]
+
+KCET_CATEGORY_MAP = {
+    "GM": "GM",
+    "1G": "1G",
+    "2A": "2AG",
+    "2B": "2BG",
+    "3A": "3AG",
+    "3B": "3BG",
+    "SC": "SCG",
+    "ST": "STG",
+}
+
+KCET_PREDICTOR_BRANCHES = [
+    {"code": "CSE", "name": "Computer Science and Engineering"},
+    {"code": "AIML", "name": "Artificial Intelligence and Machine Learning"},
+    {"code": "ECE", "name": "Electronics and Communication Engineering"},
+    {"code": "EEE", "name": "Electrical and Electronics Engineering"},
+    {"code": "CE", "name": "Civil Engineering"},
+    {"code": "ME", "name": "Mechanical Engineering"},
+]
+
+KCET_BRANCH_NAME_MAP = {b["code"]: b["name"] for b in KCET_PREDICTOR_BRANCHES}
+
+# Previous-year KCET 2024 published reference closing ranks.
+# Format: (college_name, college_type, location, branch_code, branch_name,
+#          category, cutoff_rank, cutoff_year, round_name, is_exact, source_note)
+# Rows with is_exact=0 reflect published approximate ranges (cutoff_rank stores upper bound of range).
+# No fabricated reserved-category cutoffs are stored; missing categories fall back transparently to GM reference.
+DEFAULT_KCET_CUTOFFS = [
+    # Government Engineering College (GEC), Hassan — KCET 2024
+    ("Government Engineering College (GEC), Hassan", "Government", "Hassan", "CSE", "Computer Science and Engineering", "GM", 42464, "2024", "Final/R2 Ref", 1, "Approx. closing rank 41,166–42,464"),
+    ("Government Engineering College (GEC), Hassan", "Government", "Hassan", "CSE", "Computer Science and Engineering", "1G", 50475, "2024", "Round 1", 1, "KEA 2024 Round 1 closing rank"),
+    ("Government Engineering College (GEC), Hassan", "Government", "Hassan", "CSE", "Computer Science and Engineering", "2AG", 45905, "2024", "Round 1", 1, "KEA 2024 Round 1 closing rank"),
+    ("Government Engineering College (GEC), Hassan", "Government", "Hassan", "CSE", "Computer Science and Engineering", "2BG", 48472, "2024", "Round 1", 1, "KEA 2024 Round 1 closing rank"),
+    ("Government Engineering College (GEC), Hassan", "Government", "Hassan", "CSE", "Computer Science and Engineering", "3AG", 36988, "2024", "Round 1", 1, "KEA 2024 Round 1 closing rank"),
+    ("Government Engineering College (GEC), Hassan", "Government", "Hassan", "CSE", "Computer Science and Engineering", "3BG", 43791, "2024", "Round 1", 1, "KEA 2024 Round 1 closing rank"),
+    ("Government Engineering College (GEC), Hassan", "Government", "Hassan", "CSE", "Computer Science and Engineering", "SCG", 79776, "2024", "Round 1", 1, "KEA 2024 Round 1 closing rank"),
+    ("Government Engineering College (GEC), Hassan", "Government", "Hassan", "CSE", "Computer Science and Engineering", "STG", 66096, "2024", "Round 1", 1, "KEA 2024 Round 1 closing rank"),
+    ("Government Engineering College (GEC), Hassan", "Government", "Hassan", "AIML", "Artificial Intelligence and Machine Learning", "GM", 46961, "2024", "Final Ref", 1, "KEA 2024 published GM closing rank"),
+    ("Government Engineering College (GEC), Hassan", "Government", "Hassan", "ECE", "Electronics and Communication Engineering", "GM", 55310, "2024", "Final Ref", 1, "KEA 2024 published GM closing rank"),
+    ("Government Engineering College (GEC), Hassan", "Government", "Hassan", "ECE", "Electronics and Communication Engineering", "1G", 67748, "2024", "Round 1", 1, "KEA 2024 Round 1 closing rank"),
+    ("Government Engineering College (GEC), Hassan", "Government", "Hassan", "ECE", "Electronics and Communication Engineering", "2AG", 62397, "2024", "Round 1", 1, "KEA 2024 Round 1 closing rank"),
+    ("Government Engineering College (GEC), Hassan", "Government", "Hassan", "ECE", "Electronics and Communication Engineering", "2BG", 55023, "2024", "Round 1", 1, "KEA 2024 Round 1 closing rank"),
+    ("Government Engineering College (GEC), Hassan", "Government", "Hassan", "ECE", "Electronics and Communication Engineering", "3AG", 51228, "2024", "Round 1", 1, "KEA 2024 Round 1 closing rank"),
+    ("Government Engineering College (GEC), Hassan", "Government", "Hassan", "ECE", "Electronics and Communication Engineering", "3BG", 51762, "2024", "Round 1", 1, "KEA 2024 Round 1 closing rank"),
+    ("Government Engineering College (GEC), Hassan", "Government", "Hassan", "ECE", "Electronics and Communication Engineering", "SCG", 100243, "2024", "Round 1", 1, "KEA 2024 Round 1 closing rank"),
+    ("Government Engineering College (GEC), Hassan", "Government", "Hassan", "ECE", "Electronics and Communication Engineering", "STG", 100473, "2024", "Round 1", 1, "KEA 2024 Round 1 closing rank"),
+    ("Government Engineering College (GEC), Hassan", "Government", "Hassan", "ME", "Mechanical Engineering", "GM", 128696, "2024", "Final Ref", 1, "KEA 2024 published GM closing rank"),
+    ("Government Engineering College (GEC), Hassan", "Government", "Hassan", "ME", "Mechanical Engineering", "1G", 158542, "2024", "Round 1", 1, "KEA 2024 Round 1 closing rank"),
+    ("Government Engineering College (GEC), Hassan", "Government", "Hassan", "ME", "Mechanical Engineering", "2AG", 159863, "2024", "Round 1", 1, "KEA 2024 Round 1 closing rank"),
+    ("Government Engineering College (GEC), Hassan", "Government", "Hassan", "ME", "Mechanical Engineering", "2BG", 148965, "2024", "Round 1", 1, "KEA 2024 Round 1 closing rank"),
+    ("Government Engineering College (GEC), Hassan", "Government", "Hassan", "ME", "Mechanical Engineering", "3AG", 136064, "2024", "Round 1", 1, "KEA 2024 Round 1 closing rank"),
+    ("Government Engineering College (GEC), Hassan", "Government", "Hassan", "ME", "Mechanical Engineering", "3BG", 152986, "2024", "Round 1", 1, "KEA 2024 Round 1 closing rank"),
+    ("Government Engineering College (GEC), Hassan", "Government", "Hassan", "ME", "Mechanical Engineering", "SCG", 195398, "2024", "Round 1", 1, "KEA 2024 Round 1 closing rank"),
+    ("Government Engineering College (GEC), Hassan", "Government", "Hassan", "ME", "Mechanical Engineering", "STG", 216471, "2024", "Round 1", 1, "KEA 2024 Round 1 closing rank"),
+    ("Government Engineering College (GEC), Hassan", "Government", "Hassan", "CE", "Civil Engineering", "GM", 270729, "2024", "Extended/Final", 1, "Later/extended round closing ref"),
+    ("Government Engineering College (GEC), Hassan", "Government", "Hassan", "CE", "Civil Engineering", "1G", 128786, "2024", "Round 1", 1, "KEA 2024 Round 1 closing rank"),
+    ("Government Engineering College (GEC), Hassan", "Government", "Hassan", "CE", "Civil Engineering", "2AG", 143644, "2024", "Round 1", 1, "KEA 2024 Round 1 closing rank"),
+    ("Government Engineering College (GEC), Hassan", "Government", "Hassan", "CE", "Civil Engineering", "2BG", 143466, "2024", "Round 1", 1, "KEA 2024 Round 1 closing rank"),
+    ("Government Engineering College (GEC), Hassan", "Government", "Hassan", "CE", "Civil Engineering", "3AG", 129626, "2024", "Round 1", 1, "KEA 2024 Round 1 closing rank"),
+    ("Government Engineering College (GEC), Hassan", "Government", "Hassan", "CE", "Civil Engineering", "3BG", 128364, "2024", "Round 1", 1, "KEA 2024 Round 1 closing rank"),
+    ("Government Engineering College (GEC), Hassan", "Government", "Hassan", "CE", "Civil Engineering", "SCG", 168278, "2024", "Round 1", 1, "KEA 2024 Round 1 closing rank"),
+    ("Government Engineering College (GEC), Hassan", "Government", "Hassan", "CE", "Civil Engineering", "STG", 175581, "2024", "Round 1", 1, "KEA 2024 Round 1 closing rank"),
+
+    # Malnad College of Engineering (MCE), Hassan — KCET 2024 GM
+    ("Malnad College of Engineering (MCE), Hassan", "Aided / Autonomous", "Hassan", "CSE", "Computer Science and Engineering", "GM", 93738, "2024", "Final Ref", 1, "Varies across aided/unaided KEA codes"),
+    ("Malnad College of Engineering (MCE), Hassan", "Aided / Autonomous", "Hassan", "AIML", "Artificial Intelligence and Machine Learning", "GM", 94576, "2024", "Final Ref", 1, "Varies across aided/unaided KEA codes"),
+    ("Malnad College of Engineering (MCE), Hassan", "Aided / Autonomous", "Hassan", "ECE", "Electronics and Communication Engineering", "GM", 100933, "2024", "Final Ref", 1, "Varies across aided/unaided KEA codes"),
+    ("Malnad College of Engineering (MCE), Hassan", "Aided / Autonomous", "Hassan", "ME", "Mechanical Engineering", "GM", 272889, "2024", "Extended/Final", 1, "Published 2024 closing rank"),
+    ("Malnad College of Engineering (MCE), Hassan", "Aided / Autonomous", "Hassan", "CE", "Civil Engineering", "GM", 274262, "2024", "Extended/Final", 1, "Published 2024 closing rank"),
+
+    # R.V. College of Engineering (RVCE), Bengaluru — KCET 2024
+    ("R.V. College of Engineering (RVCE), Bengaluru", "Private Autonomous", "Bengaluru", "CSE", "Computer Science and Engineering", "GM", 749, "2024", "Round 2", 1, "Round 1 ~290 / Round 2 ~749"),
+    ("R.V. College of Engineering (RVCE), Bengaluru", "Private Autonomous", "Bengaluru", "CSE", "Computer Science and Engineering", "2AG", 823, "2024", "Final Ref", 1, "Published 2024 closing rank"),
+    ("R.V. College of Engineering (RVCE), Bengaluru", "Private Autonomous", "Bengaluru", "CSE", "Computer Science and Engineering", "2BG", 530, "2024", "Final Ref", 1, "Published 2024 closing rank"),
+    ("R.V. College of Engineering (RVCE), Bengaluru", "Private Autonomous", "Bengaluru", "CSE", "Computer Science and Engineering", "3AG", 525, "2024", "Final Ref", 1, "Published 2024 closing rank"),
+    ("R.V. College of Engineering (RVCE), Bengaluru", "Private Autonomous", "Bengaluru", "CSE", "Computer Science and Engineering", "3BG", 437, "2024", "Final Ref", 1, "Published 2024 closing rank"),
+    ("R.V. College of Engineering (RVCE), Bengaluru", "Private Autonomous", "Bengaluru", "CSE", "Computer Science and Engineering", "SCG", 2586, "2024", "Final Ref", 1, "Published 2024 closing rank"),
+    ("R.V. College of Engineering (RVCE), Bengaluru", "Private Autonomous", "Bengaluru", "CSE", "Computer Science and Engineering", "STG", 969, "2024", "Final Ref", 1, "Published 2024 closing rank"),
+    ("R.V. College of Engineering (RVCE), Bengaluru", "Private Autonomous", "Bengaluru", "AIML", "Artificial Intelligence and Machine Learning", "GM", 874, "2024", "Final Ref", 1, "Published 2024 AI closing rank"),
+    ("R.V. College of Engineering (RVCE), Bengaluru", "Private Autonomous", "Bengaluru", "ECE", "Electronics and Communication Engineering", "GM", 1179, "2024", "Final Ref", 1, "Published 2024 closing rank"),
+
+    # PES University (Ring Road), Bengaluru — KCET 2024 GM
+    ("PES University (Ring Road), Bengaluru", "Private University", "Bengaluru", "CSE", "Computer Science and Engineering", "GM", 1533, "2024", "Round 2", 1, "Round 1 ~1,247 / Round 2 ~1,533"),
+    ("PES University (Ring Road), Bengaluru", "Private University", "Bengaluru", "AIML", "Artificial Intelligence and Machine Learning", "GM", 1900, "2024", "Range Ref", 0, "Approx. ~1,400–1,900"),
+    ("PES University (Ring Road), Bengaluru", "Private University", "Bengaluru", "ECE", "Electronics and Communication Engineering", "GM", 2900, "2024", "Range Ref", 0, "Approx. ~2,300–2,900"),
+
+    # MSRIT, Bengaluru — KCET 2024 GM
+    ("M.S. Ramaiah Institute of Technology (MSRIT), Bengaluru", "Private Autonomous", "Bengaluru", "CSE", "Computer Science and Engineering", "GM", 2426, "2024", "Round 2", 1, "Round 1 ~1,254 / Round 2 ~2,426"),
+    ("M.S. Ramaiah Institute of Technology (MSRIT), Bengaluru", "Private Autonomous", "Bengaluru", "AIML", "Artificial Intelligence and Machine Learning", "GM", 2100, "2024", "Range Ref", 0, "Approx. ~1,600–2,100"),
+    ("M.S. Ramaiah Institute of Technology (MSRIT), Bengaluru", "Private Autonomous", "Bengaluru", "ECE", "Electronics and Communication Engineering", "GM", 3600, "2024", "Range Ref", 0, "Approx. ~3,100–3,600"),
+
+    # BMSCE, Bengaluru — KCET 2024 GM
+    ("BMS College of Engineering (BMSCE), Bengaluru", "Private Autonomous", "Bengaluru", "CSE", "Computer Science and Engineering", "GM", 2623, "2024", "Round 2", 1, "Round 1 ~2,166 / Round 2 ~2,623"),
+    ("BMS College of Engineering (BMSCE), Bengaluru", "Private Autonomous", "Bengaluru", "AIML", "Artificial Intelligence and Machine Learning", "GM", 3000, "2024", "Range Ref", 0, "Approx. ~2,400–3,000"),
+    ("BMS College of Engineering (BMSCE), Bengaluru", "Private Autonomous", "Bengaluru", "ECE", "Electronics and Communication Engineering", "GM", 5800, "2024", "Range Ref", 0, "Approx. ~5,100–5,800"),
+
+    # UVCE, Bengaluru — KCET 2024 GM
+    ("UVCE, Bengaluru", "Government / University", "Bengaluru", "CSE", "Computer Science and Engineering", "GM", 4900, "2024", "Range Ref", 0, "Approx. ~3,200–4,900"),
+    ("UVCE, Bengaluru", "Government / University", "Bengaluru", "ECE", "Electronics and Communication Engineering", "GM", 6500, "2024", "Range Ref", 0, "Approx. ~4,800–6,500"),
+
+    # DSCE, Bengaluru — KCET 2024 GM
+    ("Dayananda Sagar College of Engineering (DSCE), Bengaluru", "Private Autonomous", "Bengaluru", "CSE", "Computer Science and Engineering", "GM", 5500, "2024", "Range Ref", 0, "Approx. ~4,000–5,500"),
+    ("Dayananda Sagar College of Engineering (DSCE), Bengaluru", "Private Autonomous", "Bengaluru", "ECE", "Electronics and Communication Engineering", "GM", 14000, "2024", "Range Ref", 0, "Approx. ~11,000–14,000"),
+    ("Dayananda Sagar College of Engineering (DSCE), Bengaluru", "Private Autonomous", "Bengaluru", "EEE", "Electrical and Electronics Engineering", "GM", 25000, "2024", "Range Ref", 0, "Approx. ~20,000–25,000"),
+    ("Dayananda Sagar College of Engineering (DSCE), Bengaluru", "Private Autonomous", "Bengaluru", "ME", "Mechanical Engineering", "GM", 30000, "2024", "Range Ref", 0, "Approx. ~22,000–30,000"),
+    ("Dayananda Sagar College of Engineering (DSCE), Bengaluru", "Private Autonomous", "Bengaluru", "CE", "Civil Engineering", "GM", 65000, "2024", "Range Ref", 0, "Approx. ~45,000–65,000"),
+
+    # BIT, Bengaluru — KCET 2024 GM
+    ("Bangalore Institute of Technology (BIT), Bengaluru", "Private", "Bengaluru", "CSE", "Computer Science and Engineering", "GM", 8500, "2024", "Range Ref", 0, "Approx. ~5,500–8,500"),
+    ("Bangalore Institute of Technology (BIT), Bengaluru", "Private", "Bengaluru", "ECE", "Electronics and Communication Engineering", "GM", 14000, "2024", "Range Ref", 0, "Approx. ~11,500–14,000"),
+    ("Bangalore Institute of Technology (BIT), Bengaluru", "Private", "Bengaluru", "EEE", "Electrical and Electronics Engineering", "GM", 20000, "2024", "Range Ref", 0, "Approx. ~16,500–20,000"),
+    ("Bangalore Institute of Technology (BIT), Bengaluru", "Private", "Bengaluru", "ME", "Mechanical Engineering", "GM", 40000, "2024", "Range Ref", 0, "Approx. ~33,000–40,000"),
+    ("Bangalore Institute of Technology (BIT), Bengaluru", "Private", "Bengaluru", "CE", "Civil Engineering", "GM", 79000, "2024", "Range Ref", 0, "Approx. ~45,000–79,000"),
+
+    # BMSIT, Bengaluru — KCET 2024 GM
+    ("BMSIT & Management, Bengaluru", "Private Autonomous", "Bengaluru", "CSE", "Computer Science and Engineering", "GM", 9100, "2024", "Range Ref", 0, "Approx. ~7,900–9,100"),
+    ("BMSIT & Management, Bengaluru", "Private Autonomous", "Bengaluru", "ECE", "Electronics and Communication Engineering", "GM", 13000, "2024", "Range Ref", 0, "Approx. ~11,300–13,000"),
+    ("BMSIT & Management, Bengaluru", "Private Autonomous", "Bengaluru", "EEE", "Electrical and Electronics Engineering", "GM", 25000, "2024", "Range Ref", 0, "Approx. ~20,200–25,000"),
+    ("BMSIT & Management, Bengaluru", "Private Autonomous", "Bengaluru", "ME", "Mechanical Engineering", "GM", 66000, "2024", "Range Ref", 0, "Approx. ~49,000–66,000"),
+    ("BMSIT & Management, Bengaluru", "Private Autonomous", "Bengaluru", "CE", "Civil Engineering", "GM", 88000, "2024", "Range Ref", 0, "Approx. ~75,000–88,000"),
+
+    # SJCE (JSS STU) & NIE, Mysuru — KCET 2024 GM
+    ("SJCE (JSS Science & Technology Univ.), Mysuru", "Private University", "Mysuru", "CSE", "Computer Science and Engineering", "GM", 4700, "2024", "Range Ref", 0, "Approx. ~4,000–4,700"),
+    ("SJCE (JSS Science & Technology Univ.), Mysuru", "Private University", "Mysuru", "ECE", "Electronics and Communication Engineering", "GM", 6300, "2024", "Range Ref", 0, "Approx. ~5,500–6,300"),
+    ("National Institute of Engineering (NIE), Mysuru", "Aided / Autonomous", "Mysuru", "CSE", "Computer Science and Engineering", "GM", 8700, "2024", "Range Ref", 0, "Approx. ~7,100–8,700 (North/South campus)"),
+    ("National Institute of Engineering (NIE), Mysuru", "Aided / Autonomous", "Mysuru", "ECE", "Electronics and Communication Engineering", "GM", 13500, "2024", "Range Ref", 0, "Approx. ~11,000–13,500"),
+
+    # NMAMIT Nitte, Mangaluru region — KCET 2024 GM
+    ("NMAMIT Nitte, Mangaluru", "Private Autonomous", "Mangaluru", "CSE", "Computer Science and Engineering", "GM", 6500, "2024", "Range Ref", 0, "Approx. ~5,600–6,500"),
+    ("NMAMIT Nitte, Mangaluru", "Private Autonomous", "Mangaluru", "ECE", "Electronics and Communication Engineering", "GM", 19600, "2024", "Range Ref", 0, "Approx. ~16,500–19,600"),
+
+    # SIT, Tumakuru — KCET 2024 GM
+    ("Siddaganga Institute of Technology (SIT), Tumakuru", "Private Autonomous", "Tumakuru", "CSE", "Computer Science and Engineering", "GM", 8300, "2024", "Range Ref", 0, "Approx. ~7,500–8,300"),
+    ("Siddaganga Institute of Technology (SIT), Tumakuru", "Private Autonomous", "Tumakuru", "ECE", "Electronics and Communication Engineering", "GM", 15500, "2024", "Range Ref", 0, "Approx. ~14,000–15,500"),
+
+    # KLE Technological University, Hubballi — KCET 2024 GM
+    ("KLE Technological University, Hubballi", "Private University", "Hubballi", "CSE", "Computer Science and Engineering", "GM", 8000, "2024", "Range Ref", 0, "Approx. ~4,000–8,000"),
+    ("KLE Technological University, Hubballi", "Private University", "Hubballi", "ECE", "Electronics and Communication Engineering", "GM", 15000, "2024", "Range Ref", 0, "Approx. ~12,000–15,000"),
+    ("KLE Technological University, Hubballi", "Private University", "Hubballi", "ME", "Mechanical Engineering", "GM", 69000, "2024", "Range Ref", 0, "Approx. ~38,000–69,000"),
+    ("KLE Technological University, Hubballi", "Private University", "Hubballi", "CE", "Civil Engineering", "GM", 66000, "2024", "Range Ref", 0, "Approx. ~44,000–66,000"),
+
+    # BEC, Bagalkot — KCET 2024 GM
+    ("Basaveshwar Engineering College (BEC), Bagalkot", "Aided / Autonomous", "Bagalkot", "CSE", "Computer Science and Engineering", "GM", 22000, "2024", "Range Ref", 0, "Approx. ~17,600–22,000"),
+    ("Basaveshwar Engineering College (BEC), Bagalkot", "Aided / Autonomous", "Bagalkot", "ECE", "Electronics and Communication Engineering", "GM", 33000, "2024", "Range Ref", 0, "Approx. ~28,700–33,000"),
+    ("Basaveshwar Engineering College (BEC), Bagalkot", "Aided / Autonomous", "Bagalkot", "ME", "Mechanical Engineering", "GM", 150000, "2024", "Range Ref", 0, "Approx. ~135,000–150,000"),
+    ("Basaveshwar Engineering College (BEC), Bagalkot", "Aided / Autonomous", "Bagalkot", "CE", "Civil Engineering", "GM", 110000, "2024", "Range Ref", 0, "Approx. ~90,000–110,000"),
+
+    # PESCE & GEC, Mandya — KCET 2024 GM
+    ("PES College of Engineering (PESCE), Mandya", "Aided / Autonomous", "Mandya", "CSE", "Computer Science and Engineering", "GM", 26000, "2024", "Range Ref", 0, "Approx. ~15,000–26,000 (aided/unaided)"),
+    ("PES College of Engineering (PESCE), Mandya", "Aided / Autonomous", "Mandya", "ECE", "Electronics and Communication Engineering", "GM", 24000, "2024", "Range Ref", 0, "Approx. ~16,000–24,000 (aided/unaided)"),
+    ("PES College of Engineering (PESCE), Mandya", "Aided / Autonomous", "Mandya", "ME", "Mechanical Engineering", "GM", 172000, "2024", "Range Ref", 0, "Approx. ~115,000–172,000"),
+    ("PES College of Engineering (PESCE), Mandya", "Aided / Autonomous", "Mandya", "CE", "Civil Engineering", "GM", 161000, "2024", "Range Ref", 0, "Approx. ~89,000–161,000"),
+    ("Government Engineering College (GEC), Mandya", "Government", "Mandya", "CSE", "Computer Science and Engineering", "GM", 82000, "2024", "Range Ref", 0, "Approx. ~75,000–82,000"),
+    ("Government Engineering College (GEC), Mandya", "Government", "Mandya", "ECE", "Electronics and Communication Engineering", "GM", 115000, "2024", "Range Ref", 0, "Approx. ~99,000–115,000"),
+    ("Government Engineering College (GEC), Mandya", "Government", "Mandya", "ME", "Mechanical Engineering", "GM", 174000, "2024", "Range Ref", 0, "Approx. ~168,000–174,000"),
+    ("Government Engineering College (GEC), Mandya", "Government", "Mandya", "CE", "Civil Engineering", "GM", 168000, "2024", "Range Ref", 0, "Approx. ~159,000–168,000"),
+
+    # JNNCE, Shivamogga — KCET 2024 GM
+    ("JNNCE, Shivamogga", "Private", "Shivamogga", "CSE", "Computer Science and Engineering", "GM", 25267, "2024", "Final Ref", 1, "Published 2024 GM closing rank"),
+    ("JNNCE, Shivamogga", "Private", "Shivamogga", "ECE", "Electronics and Communication Engineering", "GM", 43835, "2024", "Final Ref", 1, "Published 2024 GM closing rank"),
+    ("JNNCE, Shivamogga", "Private", "Shivamogga", "EEE", "Electrical and Electronics Engineering", "GM", 72620, "2024", "Final Ref", 1, "Published 2024 GM closing rank"),
+    ("JNNCE, Shivamogga", "Private", "Shivamogga", "ME", "Mechanical Engineering", "GM", 105465, "2024", "Range Ref", 0, "Approx. 2024 closing rank reference"),
+    ("JNNCE, Shivamogga", "Private", "Shivamogga", "CE", "Civil Engineering", "GM", 152347, "2024", "Final Ref", 1, "Published 2024 GM closing rank"),
+
+    # UBDTCE, Davangere — KCET 2024 GM
+    ("UBDT College of Engineering (UBDTCE), Davangere", "Government / University", "Davangere", "CSE", "Computer Science and Engineering", "GM", 47280, "2024", "Later Round Ref", 1, "R1 ~21,329; later round ~47,280"),
+    ("UBDT College of Engineering (UBDTCE), Davangere", "Government / University", "Davangere", "ECE", "Electronics and Communication Engineering", "GM", 29815, "2024", "Final Ref", 1, "Published 2024 GM closing rank"),
+    ("UBDT College of Engineering (UBDTCE), Davangere", "Government / University", "Davangere", "EEE", "Electrical and Electronics Engineering", "GM", 46752, "2024", "Final Ref", 1, "Published 2024 GM closing rank"),
+    ("UBDT College of Engineering (UBDTCE), Davangere", "Government / University", "Davangere", "ME", "Mechanical Engineering", "GM", 105465, "2024", "Final Ref", 1, "Published 2024 GM closing rank"),
+    ("UBDT College of Engineering (UBDTCE), Davangere", "Government / University", "Davangere", "CE", "Civil Engineering", "GM", 70037, "2024", "Final Ref", 1, "Published 2024 GM closing rank"),
+]
+
 PLACEMENT_OFFICER = "Mr. Annaiah H."
 
 PLACEMENT_COMPANIES = [
@@ -539,6 +722,29 @@ def seed_default_data(conn):
                 "INSERT OR IGNORE INTO app_meta (key, value) VALUES ('seeded_winners_v1', '1')"
             )
 
+    seeded_kcet = conn.execute(
+        "SELECT value FROM app_meta WHERE key = 'seeded_kcet_cutoffs_v1'"
+    ).fetchone()
+
+    if not seeded_kcet:
+        existing_cutoffs = conn.execute(
+            "SELECT COUNT(*) FROM kcet_cutoffs"
+        ).fetchone()[0]
+        if existing_cutoffs == 0:
+            conn.executemany(
+                """
+                INSERT INTO kcet_cutoffs (
+                    college_name, college_type, location, branch_code, branch_name,
+                    category, cutoff_rank, cutoff_year, round_name, is_exact, source_note
+                )
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                DEFAULT_KCET_CUTOFFS,
+            )
+        conn.execute(
+            "INSERT OR IGNORE INTO app_meta (key, value) VALUES ('seeded_kcet_cutoffs_v1', '1')"
+        )
+
 
 def ensure_complaint_schema_and_backfill(conn):
     """Safely migrate existing complaints rows and backfill tracking notifications."""
@@ -646,6 +852,23 @@ def create_database():
         CREATE TABLE IF NOT EXISTS app_meta (
             key TEXT PRIMARY KEY,
             value TEXT NOT NULL
+        )
+    """)
+
+    conn.execute("""
+        CREATE TABLE IF NOT EXISTS kcet_cutoffs (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            college_name TEXT NOT NULL,
+            college_type TEXT NOT NULL,
+            location TEXT NOT NULL,
+            branch_code TEXT NOT NULL,
+            branch_name TEXT NOT NULL,
+            category TEXT NOT NULL,
+            cutoff_rank INTEGER NOT NULL,
+            cutoff_year TEXT NOT NULL,
+            round_name TEXT NOT NULL,
+            is_exact INTEGER NOT NULL DEFAULT 1,
+            source_note TEXT NOT NULL DEFAULT ''
         )
     """)
 
@@ -816,52 +1039,602 @@ def record_complaint_notification(
     )
 
 
+def _fetch_gec_hassan_cutoffs():
+    """Fetch previous-year KCET 2024 cutoff rows for GEC Hassan from SQLite."""
+    conn = get_db_connection()
+    rows = conn.execute(
+        """
+        SELECT branch_code, branch_name, category, cutoff_rank, cutoff_year, round_name, is_exact, source_note
+        FROM kcet_cutoffs
+        WHERE college_name = 'Government Engineering College (GEC), Hassan'
+        ORDER BY branch_code ASC, category ASC
+        """
+    ).fetchall()
+    conn.close()
+    by_branch = {}
+    for row in rows:
+        by_branch.setdefault(row["branch_code"], {})[row["category"]] = dict(row)
+    return by_branch
+
+
 def suggest_kcet_branches(rank=None, interest="all", category="gm"):
-    """Suggest GEC Hassan B.E. branches based on approximate historical KCET trends."""
-    normalized_interest = (interest or "all").strip().lower()
-    normalized_category = (category or "gm").strip().lower()
+    """Suggest GEC Hassan B.E. branches and give a clear YES/NO cutoff verdict."""
+    raw_interest = (interest or "all").strip().lower()
+    raw_category = (category or "gm").strip().upper()
+
+    interest_to_branch = {
+        "ai": "AIML",
+        "aiml": "AIML",
+        "software": "CSE",
+        "cse": "CSE",
+        "electronics": "ECE",
+        "ece": "ECE",
+        "electrical": "EEE",
+        "eee": "EEE",
+        "mechanical": "ME",
+        "me": "ME",
+        "civil": "CE",
+        "ce": "CE",
+    }
+    selected_branch_code = interest_to_branch.get(raw_interest)
+    is_legacy_reserved = raw_category == "RESERVED"
+    mapped_category = None if is_legacy_reserved else KCET_CATEGORY_MAP.get(raw_category)
+    cutoff_map = _fetch_gec_hassan_cutoffs()
 
     results = []
     for branch in KCET_BRANCH_SUGGESTIONS:
-        if normalized_interest != "all" and branch["interest"] != normalized_interest:
+        if raw_interest != "all" and branch["interest"] != raw_interest and branch["code"].lower() != raw_interest:
             continue
 
+        branch_cutoffs = cutoff_map.get(branch["code"], {})
+        exact_row = branch_cutoffs.get(mapped_category) if mapped_category else None
+        cutoff_rank_val = exact_row["cutoff_rank"] if exact_row else None
+        cutoff_label = (
+            f"{format_indian_number(cutoff_rank_val)} ({exact_row['category']} • {exact_row['cutoff_year']} {exact_row['round_name']})"
+            if exact_row
+            else "Cutoff data unavailable"
+        )
+
         fit_label = "Reference Range"
+        availability_status = None
         if rank is not None:
-            if normalized_category == "reserved":
-                # Reserved category closing ranks typically extend beyond GM ranges
+            if is_legacy_reserved:
                 if rank <= branch["gm_max_rank"] * 1.45:
                     fit_label = "Strong / Likely Fit (Check Category Cutoff)"
                 elif rank <= branch["gm_max_rank"] * 2.1:
                     fit_label = "Possible in Later Rounds"
                 else:
                     fit_label = "Include as Higher Preference / Verify KEA Cutoff"
-            else:
-                if rank <= branch["gm_min_rank"]:
-                    fit_label = "Strong Chance (Within Historical GM Range)"
-                elif rank <= branch["gm_max_rank"]:
-                    fit_label = "Competitive Fit (Mock / Round 2–3 Range)"
+            elif exact_row is not None:
+                if rank <= cutoff_rank_val:
+                    availability_status = "yes"
+                    if raw_interest == "ai" and raw_category == "GM" and branch["gm_min_rank"] < rank <= branch["gm_max_rank"]:
+                        fit_label = "Competitive Fit (Within Historical Range)"
+                    else:
+                        fit_label = "YES! May be available (Within 2024 cutoff)"
                 else:
-                    fit_label = "Reach Option (Check Extended Round / Category)"
+                    availability_status = "no"
+                    if raw_interest == "ai" and raw_category == "GM" and branch["gm_min_rank"] < rank <= branch["gm_max_rank"]:
+                        fit_label = "Competitive Fit (Check Round 2–3 / Historical Range)"
+                    else:
+                        fit_label = "NO! Unlikely (Above 2024 cutoff)"
+            else:
+                availability_status = "unavailable"
+                fit_label = "Cutoff data unavailable"
 
         results.append({
             "code": branch["code"],
             "name": branch["name"],
             "rank_range_label": branch["rank_range_label"],
+            "cutoff_rank": cutoff_rank_val,
+            "cutoff_label": cutoff_label,
+            "availability_status": availability_status,
             "career_focus": branch["career_focus"],
             "fit_label": fit_label,
         })
 
+    # Build direct YES / NO / Cutoff data unavailable verdict when a rank is entered
+    verdict = None
+    alternative_branches = []
+    if rank is not None and selected_branch_code:
+        branch_name = KCET_BRANCH_NAME_MAP.get(selected_branch_code, selected_branch_code)
+        branch_cutoffs = cutoff_map.get(selected_branch_code, {})
+        exact_row = branch_cutoffs.get(mapped_category) if mapped_category else None
+
+        if exact_row is not None:
+            cutoff_num = exact_row["cutoff_rank"]
+            cutoff_text = format_indian_number(cutoff_num)
+            is_available = rank <= cutoff_num
+            if is_available:
+                verdict = {
+                    "status": "yes",
+                    "headline": "YES! This branch may be available for your KCET rank.",
+                    "branch_code": selected_branch_code,
+                    "branch_name": branch_name,
+                    "category": raw_category,
+                    "rank_display": format_indian_number(rank),
+                    "cutoff_display": cutoff_text,
+                    "cutoff_year": exact_row["cutoff_year"],
+                    "round_name": exact_row["round_name"],
+                    "detail": (
+                        f"Your KCET rank ({format_indian_number(rank)}) is within the previous-year "
+                        f"({exact_row['cutoff_year']} {exact_row['round_name']}) cutoff rank of {cutoff_text} "
+                        f"for {branch_name} ({selected_branch_code}) under category {raw_category} at GEC Hassan. "
+                        f"This is an estimate only — admission is not guaranteed."
+                    ),
+                }
+            else:
+                verdict = {
+                    "status": "no",
+                    "headline": "NO! This branch is unlikely to be available for your KCET rank.",
+                    "branch_code": selected_branch_code,
+                    "branch_name": branch_name,
+                    "category": raw_category,
+                    "rank_display": format_indian_number(rank),
+                    "cutoff_display": cutoff_text,
+                    "cutoff_year": exact_row["cutoff_year"],
+                    "round_name": exact_row["round_name"],
+                    "detail": (
+                        f"Your KCET rank ({format_indian_number(rank)}) is above the previous-year "
+                        f"({exact_row['cutoff_year']} {exact_row['round_name']}) cutoff rank of {cutoff_text} "
+                        f"for {branch_name} ({selected_branch_code}) under category {raw_category} at GEC Hassan. "
+                        f"Consider the alternative branches below and verify official KEA cutoffs."
+                    ),
+                }
+                # Suggest alternative branches at GEC Hassan where the rank falls within cutoff
+                for alt_code, cat_rows in cutoff_map.items():
+                    if alt_code == selected_branch_code:
+                        continue
+                    alt_row = cat_rows.get(mapped_category)
+                    if alt_row and rank <= alt_row["cutoff_rank"]:
+                        alternative_branches.append({
+                            "code": alt_code,
+                            "name": alt_row["branch_name"],
+                            "cutoff_display": format_indian_number(alt_row["cutoff_rank"]),
+                            "cutoff_meta": f"{alt_row['category']} • {alt_row['cutoff_year']} {alt_row['round_name']}",
+                        })
+                alternative_branches.sort(key=lambda item: int(item["cutoff_display"].replace(",", "")))
+        else:
+            gm_row = branch_cutoffs.get("GM")
+            detail_msg = (
+                f"Cutoff data unavailable for {branch_name} ({selected_branch_code}) "
+                f"under category {raw_category} at GEC Hassan. "
+                f"We do not generate fake cutoff ranks. Please verify the official KEA cutoff."
+            )
+            if gm_row is not None and raw_category != "GM":
+                detail_msg += (
+                    f" (For reference only, the published {gm_row['cutoff_year']} GM cutoff "
+                    f"is {format_indian_number(gm_row['cutoff_rank'])}.)"
+                )
+            verdict = {
+                "status": "unavailable",
+                "headline": "Cutoff data unavailable",
+                "branch_code": selected_branch_code,
+                "branch_name": branch_name,
+                "category": raw_category,
+                "rank_display": format_indian_number(rank),
+                "cutoff_display": "Cutoff data unavailable",
+                "cutoff_year": None,
+                "round_name": None,
+                "detail": detail_msg,
+            }
+            # Also show alternative branches that DO have exact cutoff data for the student's rank
+            if mapped_category:
+                for alt_code, cat_rows in cutoff_map.items():
+                    if alt_code == selected_branch_code:
+                        continue
+                    alt_row = cat_rows.get(mapped_category)
+                    if alt_row and rank <= alt_row["cutoff_rank"]:
+                        alternative_branches.append({
+                            "code": alt_code,
+                            "name": alt_row["branch_name"],
+                            "cutoff_display": format_indian_number(alt_row["cutoff_rank"]),
+                            "cutoff_meta": f"{alt_row['category']} • {alt_row['cutoff_year']} {alt_row['round_name']}",
+                        })
+                alternative_branches.sort(key=lambda item: int(item["cutoff_display"].replace(",", "")))
+    elif rank is not None and not selected_branch_code:
+        # "All Engineering Branches" selected — summarize which branches match exact cutoff data
+        matching = [r for r in results if r["availability_status"] == "yes"]
+        if is_legacy_reserved:
+            verdict = {
+                "status": "unavailable",
+                "headline": "Cutoff data unavailable",
+                "branch_code": "ALL",
+                "branch_name": "All Engineering Branches",
+                "category": raw_category,
+                "rank_display": format_indian_number(rank),
+                "cutoff_display": "Select a specific category (e.g., 2A, 3A, SC, ST)",
+                "cutoff_year": None,
+                "round_name": None,
+                "detail": (
+                    "Select a specific category (GM, 1G, 2A, 2B, 3A, 3B, SC, or ST) and engineering branch "
+                    "to compare your rank against stored previous-year cutoff data."
+                ),
+            }
+        elif matching:
+            verdict = {
+                "status": "yes",
+                "headline": "YES! This branch may be available for your KCET rank.",
+                "branch_code": "ALL",
+                "branch_name": f"{len(matching)} branch(es) matched",
+                "category": raw_category,
+                "rank_display": format_indian_number(rank),
+                "cutoff_display": "See branch cards below",
+                "cutoff_year": "2024",
+                "round_name": "GEC Hassan",
+                "detail": (
+                    f"Based on stored KCET 2024 cutoffs for category {raw_category}, "
+                    f"{len(matching)} branch(es) at GEC Hassan may be available for rank {format_indian_number(rank)}. "
+                    f"Select a specific branch for an exact branch-by-branch verdict."
+                ),
+            }
+        else:
+            verdict = {
+                "status": "no",
+                "headline": "NO! This branch is unlikely to be available for your KCET rank.",
+                "branch_code": "ALL",
+                "branch_name": "All Engineering Branches",
+                "category": raw_category,
+                "rank_display": format_indian_number(rank),
+                "cutoff_display": "Above stored 2024 cutoffs",
+                "cutoff_year": "2024",
+                "round_name": "GEC Hassan",
+                "detail": (
+                    f"Your rank ({format_indian_number(rank)}) is above the stored previous-year (2024) cutoffs "
+                    f"with exact {raw_category} data at GEC Hassan. Verify official KEA cutoffs or check other colleges."
+                ),
+            }
+
     return {
+        "verdict": verdict,
+        "alternative_branches": alternative_branches,
         "suggestions": results,
         "counselling_steps": KCET_COUNSELLING_STEPS,
         "disclaimer": (
-            "Approximate historical General Merit (GM) KCET closing rank ranges are shown for guidance only. "
-            "Reserved category cutoffs vary; confirm official current-year cutoffs on KEA (cetonline.karnataka.gov.in)."
+            "Previous-year KCET 2024 cutoffs for GEC Hassan are shown for guidance only. "
+            "Missing category cutoffs are reported as unavailable — no fake ranks are generated. "
+            "Always verify official current-year cutoffs on KEA (cetonline.karnataka.gov.in)."
         ),
     }
+
+
+def fetch_kcet_locations():
+    """Return sorted distinct college locations stored in kcet_cutoffs."""
+    conn = get_db_connection()
+    rows = conn.execute(
+        "SELECT DISTINCT location FROM kcet_cutoffs ORDER BY location ASC"
+    ).fetchall()
     conn.close()
-    return rows
+    return [row["location"] for row in rows]
+
+
+def format_indian_number(value):
+    """Format an integer using Indian digit grouping (e.g., 128696 -> 1,28,696)."""
+    s = str(abs(int(value)))
+    if len(s) <= 3:
+        result = s
+    else:
+        last_three = s[-3:]
+        rest = s[:-3]
+        groups = []
+        while len(rest) > 2:
+            groups.insert(0, rest[-2:])
+            rest = rest[:-2]
+        if rest:
+            groups.insert(0, rest)
+        result = ",".join(groups) + "," + last_three
+    return f"-{result}" if int(value) < 0 else result
+
+
+def classify_kcet_chance(rank, cutoff_rank, is_exact, used_gm_fallback):
+    """Estimate admission chance without fabricating cutoffs or guaranteeing admission."""
+    if used_gm_fallback:
+        if rank <= cutoff_rank * 0.9:
+            return "High (Est.)", "high", 1
+        if rank <= cutoff_rank * 1.15:
+            return "Possible (Est.)", "possible", 2
+        if rank <= cutoff_rank * 1.45:
+            return "Borderline (Est.)", "borderline", 3
+        return "Low / Check KEA (Est.)", "unlikely", 4
+
+    if rank <= cutoff_rank * 0.85:
+        label = "High Chance" if is_exact else "High Chance (Est.)"
+        return label, "high", 1
+    if rank <= cutoff_rank:
+        label = "Possible" if is_exact else "Possible (Est.)"
+        return label, "possible", 2
+    if rank <= cutoff_rank * 1.25:
+        label = "Borderline" if is_exact else "Borderline (Est.)"
+        return label, "borderline", 3
+    label = "Unlikely" if is_exact else "Unlikely (Est.)"
+    return label, "unlikely", 4
+
+
+def _resolve_college_branch_cutoffs(conn, mapped_category, branch_code=None, location="All"):
+    """Fetch previous-year cutoff rows, transparently falling back to GM when exact category data is unavailable."""
+    clauses = []
+    params = []
+    if branch_code:
+        clauses.append("branch_code = ?")
+        params.append(branch_code)
+    if location and location != "All":
+        clauses.append("location = ?")
+        params.append(location)
+
+    where_sql = f"WHERE {' AND '.join(clauses)}" if clauses else ""
+    all_rows = conn.execute(
+        f"""
+        SELECT college_name, college_type, location, branch_code, branch_name,
+               category, cutoff_rank, cutoff_year, round_name, is_exact, source_note
+        FROM kcet_cutoffs
+        {where_sql}
+        ORDER BY college_name ASC, branch_code ASC
+        """,
+        params,
+    ).fetchall()
+
+    grouped = {}
+    for row in all_rows:
+        key = (row["college_name"], row["branch_code"])
+        grouped.setdefault(key, {})[row["category"]] = dict(row)
+
+    resolved = []
+    for _key, cat_map in grouped.items():
+        if mapped_category in cat_map:
+            entry = cat_map[mapped_category]
+            entry["used_gm_fallback"] = False
+            resolved.append(entry)
+        elif "GM" in cat_map:
+            entry = cat_map["GM"]
+            entry["used_gm_fallback"] = mapped_category != "GM"
+            resolved.append(entry)
+
+    return resolved
+
+
+def predict_kcet_admission(rank, category, branch_code, location="All"):
+    """Build a transparent KCET Rank Predictor response using stored KCET 2024 reference cutoffs."""
+    normalized_cat = category.strip().upper()
+    mapped_cat = KCET_CATEGORY_MAP[normalized_cat]
+    normalized_branch = branch_code.strip().upper()
+    branch_name = KCET_BRANCH_NAME_MAP[normalized_branch]
+    normalized_location = location.strip() if location else "All"
+
+    conn = get_db_connection()
+    rows = _resolve_college_branch_cutoffs(
+        conn, mapped_cat, branch_code=normalized_branch, location=normalized_location
+    )
+
+    used_fallback_location = False
+    if not rows and normalized_location != "All":
+        used_fallback_location = True
+        rows = _resolve_college_branch_cutoffs(
+            conn, mapped_cat, branch_code=normalized_branch, location="All"
+        )
+
+    matches = []
+    has_any_estimate = False
+    has_missing_exact_category = False
+    best_rank_order = 5
+
+    for row in rows:
+        used_gm_fallback = bool(row["used_gm_fallback"])
+        is_exact = bool(row["is_exact"])
+        chance_label, chance_level, order_score = classify_kcet_chance(
+            rank, row["cutoff_rank"], is_exact, used_gm_fallback
+        )
+        if not is_exact or used_gm_fallback:
+            has_any_estimate = True
+        if used_gm_fallback:
+            has_missing_exact_category = True
+        if order_score < best_rank_order:
+            best_rank_order = order_score
+
+        cutoff_display = format_indian_number(row["cutoff_rank"])
+        if not is_exact:
+            cutoff_display = f"~{cutoff_display}"
+
+        if used_gm_fallback:
+            basis_label = f"GM Ref Only (no exact {normalized_cat} data)"
+        elif is_exact:
+            basis_label = f"{row['category']} • {row['cutoff_year']} {row['round_name']}"
+        else:
+            basis_label = f"{row['category']} Approx. • {row['cutoff_year']}"
+
+        matches.append({
+            "college_name": row["college_name"],
+            "college_type": row["college_type"],
+            "location": row["location"],
+            "branch_code": row["branch_code"],
+            "branch_name": row["branch_name"],
+            "cutoff_rank": row["cutoff_rank"],
+            "cutoff_display": cutoff_display,
+            "cutoff_year": row["cutoff_year"],
+            "round_name": row["round_name"],
+            "category_used": row["category"],
+            "basis_label": basis_label,
+            "source_note": row["source_note"],
+            "is_exact": is_exact and not used_gm_fallback,
+            "used_gm_fallback": used_gm_fallback,
+            "chance_label": chance_label,
+            "chance_level": chance_level,
+            "_sort_key": (order_score, row["cutoff_rank"]),
+        })
+
+    matches.sort(key=lambda item: item["_sort_key"])
+    for item in matches:
+        item.pop("_sort_key", None)
+
+    likely_count = sum(1 for m in matches if m["chance_level"] in ("high", "possible"))
+    borderline_count = sum(1 for m in matches if m["chance_level"] == "borderline")
+
+    if not matches:
+        availability_status = "No Reference Data Available"
+        availability_level = "estimate"
+        explanation = (
+            f"We do not currently have previous-year KCET cutoff data for {normalized_branch} "
+            f"in our database for the selected options. Please check the official KEA cutoff PDF."
+        )
+    elif used_fallback_location:
+        availability_status = "No Exact Match in Selected Location (Estimate Shown)"
+        availability_level = "estimate"
+        explanation = (
+            f"We do not have stored {normalized_branch} cutoff data for {normalized_location} in our database. "
+            f"Showing {len(matches)} reference college(s) from other Karnataka locations instead as an estimate."
+        )
+    elif likely_count > 0:
+        availability_status = f"May Be Available ({likely_count} college option(s))"
+        availability_level = "available"
+        explanation = (
+            f"With a KCET rank of {format_indian_number(rank)} in category {normalized_cat}, "
+            f"{branch_name} ({normalized_branch}) appears within or close to previous-year (2024) closing ranks "
+            f"at {likely_count} college(s) listed below."
+        )
+    elif borderline_count > 0:
+        availability_status = "Borderline — Possible in Later Rounds"
+        availability_level = "borderline"
+        explanation = (
+            f"Your rank of {format_indian_number(rank)} is slightly above the previous-year (2024) cutoff "
+            f"for {normalized_branch} in the selected location. You may still try this branch in Round 2 or "
+            f"Extended Round, and also keep the alternative branches below as backup options."
+        )
+    else:
+        availability_status = f"Unlikely for {normalized_branch} (Consider Alternatives)"
+        availability_level = "unlikely"
+        explanation = (
+            f"Your rank of {format_indian_number(rank)} is higher than the stored previous-year (2024) closing "
+            f"ranks for {branch_name} ({normalized_branch}) at the matched colleges. "
+            f"This branch looks unlikely at those colleges based on past trends, so we have suggested "
+            f"alternative branches below."
+        )
+
+    if has_missing_exact_category:
+        explanation += (
+            f" Note: Exact {normalized_cat} category cutoffs are not available for some colleges in our dataset, "
+            f"so those rows use the published GM cutoff as a reference estimate only. Reserved category cutoffs "
+            f"often extend beyond GM ranks, so actual chances may differ."
+        )
+    elif has_any_estimate:
+        explanation += (
+            " Some entries are based on published approximate cutoff ranges, so treat the result as an estimate only."
+        )
+
+    # Suggest alternative branches when selected branch is unlikely, borderline, or missing in chosen location.
+    alternatives = []
+    should_suggest_alternatives = (
+        likely_count == 0 or borderline_count > 0 or used_fallback_location or not matches
+    )
+    if should_suggest_alternatives:
+        alt_rows = _resolve_college_branch_cutoffs(
+            conn, mapped_cat, branch_code=None, location=normalized_location
+        )
+        alt_candidates = []
+        for row in alt_rows:
+            if row["branch_code"] == normalized_branch:
+                continue
+            used_gm_fallback = bool(row["used_gm_fallback"])
+            is_exact = bool(row["is_exact"])
+            chance_label, chance_level, order_score = classify_kcet_chance(
+                rank, row["cutoff_rank"], is_exact, used_gm_fallback
+            )
+            if chance_level in ("high", "possible", "borderline"):
+                cutoff_display = format_indian_number(row["cutoff_rank"])
+                if not is_exact:
+                    cutoff_display = f"~{cutoff_display}"
+                alt_candidates.append({
+                    "college_name": row["college_name"],
+                    "location": row["location"],
+                    "branch_code": row["branch_code"],
+                    "branch_name": row["branch_name"],
+                    "cutoff_display": cutoff_display,
+                    "basis_label": (
+                        f"GM Ref Only (no exact {normalized_cat} data)"
+                        if used_gm_fallback
+                        else f"{row['category']} • {row['cutoff_year']}"
+                    ),
+                    "chance_label": chance_label,
+                    "chance_level": chance_level,
+                    "_sort_key": (order_score, abs(row["cutoff_rank"] - rank)),
+                })
+
+        # Broaden search to all Karnataka locations if none found in selected location
+        if not alt_candidates and normalized_location != "All":
+            all_alt_rows = _resolve_college_branch_cutoffs(
+                conn, mapped_cat, branch_code=None, location="All"
+            )
+            for row in all_alt_rows:
+                if row["branch_code"] == normalized_branch:
+                    continue
+                used_gm_fallback = bool(row["used_gm_fallback"])
+                is_exact = bool(row["is_exact"])
+                chance_label, chance_level, order_score = classify_kcet_chance(
+                    rank, row["cutoff_rank"], is_exact, used_gm_fallback
+                )
+                if chance_level in ("high", "possible", "borderline"):
+                    cutoff_display = format_indian_number(row["cutoff_rank"])
+                    if not is_exact:
+                        cutoff_display = f"~{cutoff_display}"
+                    alt_candidates.append({
+                        "college_name": row["college_name"],
+                        "location": row["location"],
+                        "branch_code": row["branch_code"],
+                        "branch_name": row["branch_name"],
+                        "cutoff_display": cutoff_display,
+                        "basis_label": (
+                            f"GM Ref Only (no exact {normalized_cat} data)"
+                            if used_gm_fallback
+                            else f"{row['category']} • {row['cutoff_year']}"
+                        ),
+                        "chance_label": chance_label,
+                        "chance_level": chance_level,
+                        "_sort_key": (order_score, abs(row["cutoff_rank"] - rank)),
+                    })
+
+        alt_candidates.sort(key=lambda item: item["_sort_key"])
+        for item in alt_candidates[:6]:
+            item.pop("_sort_key", None)
+            alternatives.append(item)
+
+    conn.close()
+
+    estimate_notice = None
+    if has_missing_exact_category:
+        estimate_notice = (
+            f"Exact {normalized_cat} category cutoff data is unavailable for one or more colleges listed below. "
+            f"Those rows are marked 'GM Ref Only' and the result is only an estimate — no fake category ranks are generated."
+        )
+    elif has_any_estimate or used_fallback_location or not matches:
+        estimate_notice = (
+            "Exact cutoff data is not available for every college/round shown. "
+            "Results use published KCET 2024 reference ranges and are only an estimate."
+        )
+
+    return {
+        "conversational_reply": (
+            "Based on your KCET rank and category, these branches and colleges may be possible. "
+            "Please verify the official KEA cutoff before choosing your options."
+        ),
+        "input": {
+            "rank": rank,
+            "rank_display": format_indian_number(rank),
+            "category": normalized_cat,
+            "branch_code": normalized_branch,
+            "branch_name": branch_name,
+            "location": normalized_location,
+        },
+        "availability_status": availability_status,
+        "availability_level": availability_level,
+        "explanation": explanation,
+        "estimate_notice": estimate_notice,
+        "results": matches[:12],
+        "alternatives": alternatives,
+        "disclaimer": (
+            "These results are estimates based on previous-year (2024) KCET cutoff references. "
+            "Admission is never guaranteed because cutoffs change every year based on applicants, "
+            "seat matrix, and counselling rounds. Always verify official cutoffs on KEA "
+            "(cetonline.karnataka.gov.in)."
+        ),
+    }
 
 
 # ==================================================
@@ -1218,6 +1991,22 @@ def get_bot_reply(message):
             + "\n".join(f"• {document}" for document in ADMISSION_DOCUMENTS)
             + "\n\nSome documents depend on your admission category. "
             "Confirm the current year's official requirements with KEA."
+        )
+
+    # KCET RANK PREDICTOR (checked before general kcet suggestion)
+
+    if contains_any(message, [
+        "kcet rank predictor",
+        "rank predictor",
+        "predict rank",
+        "predict my rank",
+        "college predictor",
+        "predict kcet",
+    ]):
+        return (
+            "I have opened the KCET Rank Predictor for you! Please enter your KCET Rank, "
+            "Category, preferred Engineering Branch, and preferred Location to see estimated "
+            "colleges and admission chances based on previous-year (2024) KCET cutoff data."
         )
 
     # KCET SUGGESTION & CUTOFF GUIDANCE (checked before general admission process)
@@ -1582,6 +2371,9 @@ def home():
         admission_documents=ADMISSION_DOCUMENTS,
         kcet_branches=KCET_BRANCH_SUGGESTIONS,
         kcet_steps=KCET_COUNSELLING_STEPS,
+        kcet_predictor_categories=KCET_PREDICTOR_CATEGORIES,
+        kcet_predictor_branches=KCET_PREDICTOR_BRANCHES,
+        kcet_predictor_locations=fetch_kcet_locations(),
         placement_officer=PLACEMENT_OFFICER,
         placement_companies=PLACEMENT_COMPANIES,
         placement_modules=PLACEMENT_MODULES,
@@ -1608,6 +2400,38 @@ def api_kcet_suggest():
             return jsonify({"error": "KCET rank must be a whole number."}), 400
 
     return jsonify(suggest_kcet_branches(rank=rank, interest=interest, category=category))
+
+
+@app.route("/api/kcet-predict", methods=["POST"])
+def api_kcet_predict():
+    data = request.get_json(silent=True) or {}
+    raw_rank = str(data.get("rank", "")).strip()
+    category = str(data.get("category", "")).strip().upper()
+    branch = str(data.get("branch", "")).strip().upper()
+    location = str(data.get("location", "All")).strip() or "All"
+
+    if not raw_rank:
+        return jsonify({"error": "Please enter your KCET rank."}), 400
+
+    try:
+        rank = int(raw_rank.replace(",", ""))
+    except ValueError:
+        return jsonify({"error": "KCET rank must be a valid whole number."}), 400
+
+    if rank < 1 or rank > 500000:
+        return jsonify({"error": "Please enter a KCET rank between 1 and 5,00,000."}), 400
+
+    if category not in KCET_CATEGORY_MAP:
+        return jsonify({"error": "Please select a valid reservation category."}), 400
+
+    if branch not in KCET_BRANCH_NAME_MAP:
+        return jsonify({"error": "Please select a valid engineering branch."}), 400
+
+    valid_locations = set(fetch_kcet_locations())
+    if location != "All" and location not in valid_locations:
+        return jsonify({"error": "Please select a valid college location."}), 400
+
+    return jsonify(predict_kcet_admission(rank, category, branch, location))
 
 
 @app.route("/api/complaint-status", methods=["GET"])

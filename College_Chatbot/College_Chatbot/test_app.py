@@ -97,6 +97,114 @@ class CollegeChatbotTests(unittest.TestCase):
         self.assertIn("featuredEventPopup", html)
         self.assertIn("kcetSuggestForm", html)
         self.assertIn("complaintTrackerForm", html)
+        self.assertIn("KCET Rank Predictor", html)
+        self.assertIn("sidebarKcetPredictorBtn", html)
+        self.assertIn("kcetPredictorOptions", html)
+        self.assertIn("kcetVerdict", html)
+        self.assertIn("floatingChatToggle", html)
+        self.assertIn("floatingChatWidget", html)
+        self.assertIn("floatingChatForm", html)
+        self.assertIn("floatingChatInput", html)
+        self.assertIn("floatingChatSendBtn", html)
+
+    def test_kcet_suggestion_yes_no_unavailable_verdicts(self):
+        # YES case: Rank 40000 <= GEC Hassan CSE 2AG cutoff 45905
+        yes_res = self.client.get("/api/kcet-suggest?rank=40000&interest=cse&category=2A")
+        self.assertEqual(yes_res.status_code, 200)
+        yes_data = yes_res.get_json()
+        self.assertEqual(yes_data["verdict"]["status"], "yes")
+        self.assertEqual(
+            yes_data["verdict"]["headline"],
+            "YES! This branch may be available for your KCET rank.",
+        )
+        self.assertEqual(yes_data["verdict"]["cutoff_display"], "45,905")
+
+        # NO case: Rank 160000 > GEC Hassan CSE GM cutoff 42464 -> suggests CE
+        no_res = self.client.get("/api/kcet-suggest?rank=160000&interest=cse&category=GM")
+        self.assertEqual(no_res.status_code, 200)
+        no_data = no_res.get_json()
+        self.assertEqual(no_data["verdict"]["status"], "no")
+        self.assertEqual(
+            no_data["verdict"]["headline"],
+            "NO! This branch is unlikely to be available for your KCET rank.",
+        )
+        self.assertEqual(no_data["verdict"]["cutoff_display"], "42,464")
+        self.assertTrue(any(b["code"] == "CE" for b in no_data["alternative_branches"]))
+
+        # Unavailable case 1: EEE not in GEC Hassan cutoff data
+        unavail_eee = self.client.get("/api/kcet-suggest?rank=50000&interest=eee&category=GM")
+        self.assertEqual(unavail_eee.status_code, 200)
+        self.assertEqual(unavail_eee.get_json()["verdict"]["status"], "unavailable")
+        self.assertEqual(unavail_eee.get_json()["verdict"]["headline"], "Cutoff data unavailable")
+
+        # Unavailable case 2: AIML exact 2A cutoff not stored for GEC Hassan
+        unavail_aiml = self.client.get("/api/kcet-suggest?rank=50000&interest=aiml&category=2A")
+        self.assertEqual(unavail_aiml.status_code, 200)
+        self.assertEqual(unavail_aiml.get_json()["verdict"]["status"], "unavailable")
+        self.assertEqual(unavail_aiml.get_json()["verdict"]["headline"], "Cutoff data unavailable")
+
+    def test_kcet_rank_predictor_api_and_chatbot(self):
+        # Exact category cutoff available (GEC Hassan CSE 2AG 2024 Round 1 = 45,905)
+        res = self.client.post(
+            "/api/kcet-predict",
+            json={
+                "rank": 40000,
+                "category": "2A",
+                "branch": "CSE",
+                "location": "Hassan",
+            },
+        )
+        self.assertEqual(res.status_code, 200)
+        data = res.get_json()
+        self.assertIn(
+            "Based on your KCET rank and category, these branches and colleges may be possible.",
+            data["conversational_reply"],
+        )
+        self.assertIn("official KEA cutoff", data["conversational_reply"])
+        self.assertTrue(any("GEC" in row["college_name"] for row in data["results"]))
+        gec_row = next(r for r in data["results"] if "GEC" in r["college_name"])
+        self.assertEqual(gec_row["cutoff_rank"], 45905)
+        self.assertTrue(gec_row["is_exact"])
+        self.assertFalse(gec_row["used_gm_fallback"])
+        # MCE Hassan only has GM reference in DB, so exact 2A notice must be surfaced
+        self.assertIsNotNone(data["estimate_notice"])
+
+        # Unlikely selected branch suggests alternative branches
+        unlikely = self.client.post(
+            "/api/kcet-predict",
+            json={
+                "rank": 160000,
+                "category": "GM",
+                "branch": "CSE",
+                "location": "Hassan",
+            },
+        )
+        self.assertEqual(unlikely.status_code, 200)
+        u_data = unlikely.get_json()
+        self.assertEqual(u_data["availability_level"], "unlikely")
+        self.assertGreaterEqual(len(u_data["alternatives"]), 1)
+        self.assertTrue(all(a["branch_code"] != "CSE" for a in u_data["alternatives"]))
+
+        # Invalid inputs return HTTP 400 with friendly error messages
+        for bad_payload in [
+            {"rank": 0, "category": "GM", "branch": "CSE", "location": "Hassan"},
+            {"rank": "abc", "category": "GM", "branch": "CSE", "location": "Hassan"},
+            {"rank": 50000, "category": "INVALID", "branch": "CSE", "location": "Hassan"},
+            {"rank": 50000, "category": "GM", "branch": "BIO", "location": "Hassan"},
+        ]:
+            bad_res = self.client.post("/api/kcet-predict", json=bad_payload)
+            self.assertEqual(bad_res.status_code, 400, f"Expected 400 for {bad_payload}")
+
+        # Chatbot intent opens predictor guidance
+        chat_res = self.client.post("/chat", json={"message": "open kcet rank predictor"})
+        self.assertEqual(chat_res.status_code, 200)
+        self.assertIn("KCET Rank Predictor", chat_res.get_json()["reply"])
+
+        # Verify SQLite kcet_cutoffs table exists and is seeded
+        conn = chatbot_app.get_db_connection()
+        count = conn.execute("SELECT COUNT(*) FROM kcet_cutoffs").fetchone()[0]
+        conn.close()
+        self.assertGreater(count, 40)
 
     def test_kcet_suggestion_api(self):
         res = self.client.get("/api/kcet-suggest?rank=60000&interest=ai&category=gm")

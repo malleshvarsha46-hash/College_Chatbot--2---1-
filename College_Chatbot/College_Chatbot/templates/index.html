@@ -8,7 +8,7 @@
     <title>GEC Hassan | College AI Assistant</title>
 
     <link rel="stylesheet"
-          href="{{ url_for('static', filename='style.css') }}?v=6">
+          href="{{ url_for('static', filename='style.css') }}?v=9">
 </head>
 
 <body>
@@ -248,89 +248,169 @@
     </div>
 
 
-    <div class="chat-card">
+    <div class="chat-shell">
 
-        <div class="chat-header">
+        <!-- CHATBOT SIDE NAVIGATION MENU -->
 
-            <div class="bot-avatar">✦</div>
+        <aside class="chat-sidebar" aria-label="Chatbot navigation menu">
 
-            <div class="chat-header-info">
+            <div class="chat-sidebar-header">
+                <div class="bot-avatar bot-avatar--sidebar">✦</div>
+                <div>
+                    <h3>GEC Assistant</h3>
+                    <span>Quick Menu</span>
+                </div>
+            </div>
 
-                <h3>GEC Smart Assistant</h3>
+            <nav class="chat-sidebar-nav">
+                <button type="button" class="chat-sidebar-item is-active" id="sidebarChatBtn" data-sidebar-action="chat">
+                    <span class="sidebar-item-icon" aria-hidden="true">💬</span>
+                    <span>Campus Chat</span>
+                </button>
 
-                <span>
-                    <i class="online-dot"></i>
-                    Online
-                </span>
+                <button type="button" class="chat-sidebar-item chat-sidebar-item--highlight" id="sidebarKcetPredictorBtn" data-sidebar-action="kcet-predictor">
+                    <span class="sidebar-item-icon" aria-hidden="true">🎓</span>
+                    <span>KCET Rank Predictor</span>
+                </button>
+
+                <div class="chat-sidebar-divider" aria-hidden="true">Quick Topics</div>
+
+                <button type="button" class="chat-sidebar-item" data-sidebar-prompt="What are the latest notices?">
+                    <span class="sidebar-item-icon" aria-hidden="true">📢</span>
+                    <span>Latest Notices</span>
+                </button>
+                <button type="button" class="chat-sidebar-item" data-sidebar-prompt="What departments are offered?">
+                    <span class="sidebar-item-icon" aria-hidden="true">🏛️</span>
+                    <span>Departments</span>
+                </button>
+                <button type="button" class="chat-sidebar-item" data-sidebar-prompt="Tell me about college placements and companies">
+                    <span class="sidebar-item-icon" aria-hidden="true">💼</span>
+                    <span>Placements</span>
+                </button>
+                <button type="button" class="chat-sidebar-item" data-sidebar-prompt="Tell me about college hackathons">
+                    <span class="sidebar-item-icon" aria-hidden="true">⚡</span>
+                    <span>Hackathons</span>
+                </button>
+                <button type="button" class="chat-sidebar-item" data-sidebar-prompt="What are the college events?">
+                    <span class="sidebar-item-icon" aria-hidden="true">🎉</span>
+                    <span>Events</span>
+                </button>
+                <button type="button" class="chat-sidebar-item" data-sidebar-prompt="What are the third year fees and scholarships?">
+                    <span class="sidebar-item-icon" aria-hidden="true">💰</span>
+                    <span>Fees &amp; Scholarships</span>
+                </button>
+                <button type="button" class="chat-sidebar-item" data-sidebar-prompt="How do complaint notifications work?">
+                    <span class="sidebar-item-icon" aria-hidden="true">📝</span>
+                    <span>Complaint Status</span>
+                </button>
+                <button type="button" class="chat-sidebar-item" data-sidebar-prompt="What is the college contact address and email?">
+                    <span class="sidebar-item-icon" aria-hidden="true">📍</span>
+                    <span>Contact Info</span>
+                </button>
+            </nav>
+
+            <div class="chat-sidebar-footer">
+                <span class="online-dot"></span>
+                Estimate Tool uses 2024 KEA refs
+            </div>
+
+        </aside>
+
+
+        <div class="chat-card">
+
+            <div class="chat-header">
+
+                <div class="bot-avatar">✦</div>
+
+                <div class="chat-header-info">
+
+                    <h3>GEC Smart Assistant</h3>
+
+                    <span>
+                        <i class="online-dot"></i>
+                        Online
+                    </span>
+
+                </div>
+
+                <button type="button"
+                        id="openPredictorHeaderBtn"
+                        class="header-predictor-btn">
+                    KCET Predictor
+                </button>
+
+                <button type="button"
+                        id="newChatBtn"
+                        class="new-chat-btn">
+                    New Chat
+                </button>
 
             </div>
 
-            <button type="button"
-                    id="newChatBtn"
-                    class="new-chat-btn">
-                New Chat
-            </button>
 
-        </div>
-
-
-        <div class="chat-suggestions" aria-label="Quick question suggestions">
-            <button type="button" class="suggestion-chip" data-prompt="What are the latest notices?">Latest Notices</button>
-            <button type="button" class="suggestion-chip" data-prompt="Give KCET branch suggestions">KCET Suggestions</button>
-            <button type="button" class="suggestion-chip" data-prompt="Tell me about college hackathons">Hackathons</button>
-            <button type="button" class="suggestion-chip" data-prompt="Tell me about college placements and companies">Placements</button>
-            <button type="button" class="suggestion-chip" data-prompt="How do complaint notifications work?">Complaint Status</button>
-            <button type="button" class="suggestion-chip" data-prompt="What departments are offered?">Departments</button>
-            <button type="button" class="suggestion-chip" data-prompt="What is the college vision and mission?">Vision &amp; Mission</button>
-        </div>
+            <div class="chat-suggestions" aria-label="Quick question suggestions">
+                <button type="button" class="suggestion-chip suggestion-chip--accent" id="chipKcetPredictor">KCET Rank Predictor</button>
+                <button type="button" class="suggestion-chip" data-prompt="What are the latest notices?">Latest Notices</button>
+                <button type="button" class="suggestion-chip" data-prompt="Give KCET branch suggestions">KCET Suggestions</button>
+                <button type="button" class="suggestion-chip" data-prompt="Tell me about college hackathons">Hackathons</button>
+                <button type="button" class="suggestion-chip" data-prompt="Tell me about college placements and companies">Placements</button>
+                <button type="button" class="suggestion-chip" data-prompt="How do complaint notifications work?">Complaint Status</button>
+                <button type="button" class="suggestion-chip" data-prompt="What departments are offered?">Departments</button>
+                <button type="button" class="suggestion-chip" data-prompt="What is the college vision and mission?">Vision &amp; Mission</button>
+            </div>
 
 
-        <div class="chat-messages" id="chatMessages">
+            <div class="chat-messages" id="chatMessages">
 
-            <div class="message bot-message">
+                <div class="message bot-message">
 
-                <div class="message-avatar">✦</div>
+                    <div class="message-avatar">✦</div>
 
-                <div class="message-content">
-                    Hello! Welcome to Government Engineering College Hassan.
+                    <div class="message-content">Hello! Welcome to Government Engineering College Hassan.
 
-                    I am your college virtual assistant.
+I am your college virtual assistant.
 
-                    You can ask me about departments, vision &amp; mission,
-                    latest notices, winner achievements, timings, faculty,
-                    subjects, fees, admissions, placements, events, and exams.
+You can ask me about departments, vision &amp; mission, latest notices, winner achievements, timings, faculty, subjects, fees, admissions, placements, events, and exams. You can also open the KCET Rank Predictor from the left menu to estimate possible engineering branches and colleges.
 
-                    How can I help you today?
+How can I help you today?</div>
+
                 </div>
 
             </div>
 
-        </div>
+
+            <form class="chat-input-area" id="chatForm">
+
+                <input
+                    type="text"
+                    id="userInput"
+                    placeholder="Type your college-related question..."
+                    autocomplete="off"
+                    maxlength="1000"
+                    required
+                >
+
+                <button type="submit" id="sendBtn" aria-label="Send message">
+                    ➤
+                </button>
+
+            </form>
 
 
-        <form class="chat-input-area" id="chatForm">
+            <div class="chat-footer">
+                GEC Hassan College Information Assistant
+            </div>
 
-            <input
-                type="text"
-                id="userInput"
-                placeholder="Type your college-related question..."
-                autocomplete="off"
-                maxlength="1000"
-                required
-            >
-
-            <button type="submit" id="sendBtn" aria-label="Send message">
-                ➤
-            </button>
-
-        </form>
-
-
-        <div class="chat-footer">
-            GEC Hassan College Information Assistant
         </div>
 
     </div>
+
+    <script type="application/json" id="kcetPredictorOptions">{{ {
+        "categories": kcet_predictor_categories,
+        "branches": kcet_predictor_branches,
+        "locations": kcet_predictor_locations
+    }|tojson }}</script>
 
 </section>
 
@@ -933,48 +1013,58 @@
         <div class="kcet-card">
             <h3>Interactive KCET Branch Suggestion</h3>
             <p class="kcet-subtitle">
-                Enter your approximate KCET rank and interest area to see suggested GEC Hassan branches.
+                Enter your KCET rank, category, and engineering branch to check whether that branch may be available at GEC Hassan based on previous-year (2024) cutoff data.
             </p>
 
             <form id="kcetSuggestForm" class="kcet-form">
                 <div class="kcet-form-row">
                     <div class="form-group">
-                        <label for="kcetRank">KCET Rank (Optional)</label>
+                        <label for="kcetRank">KCET Rank</label>
                         <input
                             type="number"
                             id="kcetRank"
                             name="rank"
                             min="1"
                             max="500000"
-                            placeholder="e.g., 65000"
+                            placeholder="e.g., 40000"
+                            required
                         >
                     </div>
 
                     <div class="form-group">
-                        <label for="kcetInterest">Interest Area</label>
+                        <label for="kcetInterest">Engineering Branch</label>
                         <select id="kcetInterest" name="interest">
+                            <option value="cse">Computer Science &amp; Engineering (CSE)</option>
+                            <option value="aiml">AI &amp; Machine Learning (AIML)</option>
+                            <option value="ece">Electronics &amp; Communication (ECE)</option>
+                            <option value="eee">Electrical &amp; Electronics (EEE)</option>
+                            <option value="me">Mechanical Engineering (ME)</option>
+                            <option value="ce">Civil Engineering (CE)</option>
                             <option value="all">All Engineering Branches</option>
-                            <option value="ai">AI &amp; Machine Learning (AIML)</option>
-                            <option value="software">Software &amp; Computing (CSE)</option>
-                            <option value="electronics">Electronics &amp; IoT (ECE)</option>
-                            <option value="mechanical">Mechanical &amp; Design (ME)</option>
-                            <option value="civil">Civil &amp; Infrastructure (CE)</option>
                         </select>
                     </div>
 
                     <div class="form-group">
-                        <label for="kcetCategory">Seat Category</label>
+                        <label for="kcetCategory">Category</label>
                         <select id="kcetCategory" name="category">
-                            <option value="gm">General Merit (GM)</option>
-                            <option value="reserved">Reserved Category (2A/2B/3A/3B/SC/ST)</option>
+                            <option value="GM">General Merit (GM)</option>
+                            <option value="1G">Category 1G</option>
+                            <option value="2A">Category 2A</option>
+                            <option value="2B">Category 2B</option>
+                            <option value="3A">Category 3A</option>
+                            <option value="3B">Category 3B</option>
+                            <option value="SC">Category SC</option>
+                            <option value="ST">Category ST</option>
                         </select>
                     </div>
                 </div>
 
                 <button type="submit" class="primary-button">
-                    Get KCET Branch Suggestions
+                    Check Branch Availability
                 </button>
             </form>
+
+            <div id="kcetVerdict" class="kcet-verdict-slot" aria-live="polite"></div>
 
             <div class="kcet-results" id="kcetResults">
                 {% for branch in kcet_branches %}
@@ -1359,8 +1449,55 @@
 </footer>
 
 
+<!-- FLOATING BOTTOM-RIGHT CHATBOT WIDGET -->
+
+<div class="floating-chat-widget" id="floatingChatWidget" hidden aria-hidden="true" role="dialog" aria-label="GEC Smart Assistant Chat">
+    <div class="floating-chat-header">
+        <div class="floating-chat-title">
+            <span class="floating-chat-avatar" aria-hidden="true">✦</span>
+            <div>
+                <h3>GEC Smart Assistant</h3>
+                <span><i class="online-dot"></i>Online</span>
+            </div>
+        </div>
+        <button type="button" class="floating-chat-close" id="floatingChatClose" aria-label="Minimize chatbot">−</button>
+    </div>
+
+    <div class="floating-chat-messages" id="floatingChatMessages">
+        <div class="message bot-message">
+            <div class="message-avatar">✦</div>
+            <div class="message-content">Hello! I am the GEC Hassan Virtual Assistant. Ask me about departments, notices, fees, KCET admissions, placements, or events.</div>
+        </div>
+    </div>
+
+    <form class="floating-chat-input-area" id="floatingChatForm">
+        <input
+            type="text"
+            id="floatingChatInput"
+            placeholder="Type your message..."
+            autocomplete="off"
+            maxlength="1000"
+            required
+        >
+        <button type="submit" id="floatingChatSendBtn" aria-label="Send message">Send</button>
+    </form>
+</div>
+
+<button
+    type="button"
+    class="floating-chat-toggle"
+    id="floatingChatToggle"
+    aria-label="Open chatbot"
+    aria-expanded="false"
+    aria-controls="floatingChatWidget"
+    title="Chat with GEC Assistant"
+>
+    <span class="floating-chat-toggle-icon" aria-hidden="true">💬</span>
+</button>
+
+
 <script
-    src="{{ url_for('static', filename='script.js') }}?v=6"
+    src="{{ url_for('static', filename='script.js') }}?v=9"
     defer
 ></script>
 
