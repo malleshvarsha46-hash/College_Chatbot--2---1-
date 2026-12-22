@@ -7,7 +7,7 @@ import uuid
 from email.message import EmailMessage
 from functools import wraps
 
-from flask import (
+from flask import (  # type: ignore[import-not-found]
     Flask,
     flash,
     jsonify,
@@ -17,7 +17,14 @@ from flask import (
     session,
     url_for,
 )
-from werkzeug.utils import secure_filename
+
+
+def secure_filename(filename):
+    """Sanitize an uploaded filename without requiring a separate import."""
+    filename = filename.replace("\\", "_").replace("/", "_")
+    filename = re.sub(r"[^A-Za-z0-9_.-]", "_", filename)
+    filename = filename.strip("._")
+    return filename or "unnamed"
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DB_NAME = os.path.join(BASE_DIR, "college_complaints.db")
